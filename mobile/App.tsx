@@ -902,7 +902,7 @@ function Sheet({ onClose, children }: { onClose: () => void; children: React.Rea
         <Animated.View style={{ ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.5)', opacity: rise }}>
           <RNPressable style={{ flex: 1 }} onPress={close} />
         </Animated.View>
-        <Animated.View style={{ margin: 10, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [460, 0] }) }] }}>
+        <Animated.View style={{ margin: 10, marginBottom: Platform.OS === 'android' ? 48 : 10, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [460, 0] }) }] }}>
           <Frost style={[s.card, { borderRadius: 38, padding: 22, paddingTop: 14, maxHeight: 640 }]} tint={p.name === 'dark' ? 'rgba(28,28,33,0.97)' : 'rgba(250,251,254,0.97)'}>
             <View style={{ width: 42, height: 5, borderRadius: 3, backgroundColor: p.line, alignSelf: 'center', marginBottom: 14 }} />
             {children}
