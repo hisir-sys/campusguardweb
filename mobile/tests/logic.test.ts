@@ -95,3 +95,32 @@ test('guard status', () => {
   assert.equal(guardStatus(ok, [inc('1', 5, { severity: 'HIGH', status: 'NEW' })] as any[], NOW), 'alert');
   assert.equal(guardStatus(ok, [inc('1', 500, { severity: 'HIGH', status: 'NEW' })] as any[], NOW), 'secure');
 });
+
+import { applicationProblem, approvalSteps, hasFullAccess, isRejected, ROLES } from '../src/access.ts';
+
+test('full access needs both approvals and the server flag', () => {
+  const ok = { login_status: 'approved', payment_status: 'approved', access_granted: true } as const;
+  assert.equal(hasFullAccess(ok), true);
+  assert.equal(hasFullAccess({ ...ok, payment_status: 'pending' }), false);
+  assert.equal(hasFullAccess({ ...ok, login_status: 'pending' }), false);
+  assert.equal(hasFullAccess({ ...ok, access_granted: false }), false);
+  assert.equal(hasFullAccess(null), false);
+});
+
+test('approval steps explain what happens next', () => {
+  const waiting = approvalSteps({ login_status: 'approved', payment_status: 'pending', access_granted: false });
+  assert.deepEqual(waiting.map((x) => x.state), ['approved', 'pending']);
+  assert.match(waiting[1].note, /arrange payment/);
+  assert.match(approvalSteps({ login_status: 'pending', payment_status: 'pending', access_granted: false })[1].note, /after your account is approved/);
+  assert.equal(isRejected({ login_status: 'approved', payment_status: 'rejected', access_granted: false }), true);
+});
+
+test('application form is checked like the server does', () => {
+  const good = { name: 'A B', email: 'a@school.org', organisation: 'School', role: ROLES[0], purpose: '', password: 'x'.repeat(12), consent: true };
+  assert.equal(applicationProblem(good), '');
+  assert.match(applicationProblem({ ...good, password: 'short' }), /12 and 72/);
+  assert.match(applicationProblem({ ...good, password: 'x'.repeat(73) }), /12 and 72/);
+  assert.match(applicationProblem({ ...good, consent: false }), /Privacy Policy/);
+  assert.match(applicationProblem({ ...good, email: 'nope' }), /valid email/);
+  assert.match(applicationProblem({ ...good, role: '' }), /fill in/);
+});

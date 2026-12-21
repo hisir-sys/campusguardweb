@@ -15,9 +15,11 @@ import { Outfit_500Medium, Outfit_600SemiBold } from '@expo-google-fonts/outfit'
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { JetBrainsMono_500Medium } from '@expo-google-fonts/jetbrains-mono';
 import type { Session } from '@supabase/supabase-js';
-import { ApiError, fetchProfile, fetchSyncData, saveProfile, supabase, unregisterPushToken } from './src/api';
+import { ApiError, fetchAccessStatus, fetchProfile, fetchSyncData, saveProfile, supabase, unregisterPushToken } from './src/api';
 import { alertsByBucket, freshIncidents, LEVEL, notificationFor, worstOf, guardStatus, hotspots } from './src/alerts';
 import { API_BASE, REFRESH_SECONDS } from './src/config';
+import { hasFullAccess, type AccessStatus } from './src/access';
+import { Apply, StatusPage, Welcome } from './src/Gate';
 import { FightAlert } from './src/FightAlert';
 import { downloadAndInstall } from './src/install';
 import { LogoMark, LogoReveal } from './src/Logo';
@@ -73,7 +75,7 @@ export default function App() {
         {!session ? <Backdrop /> : null}
         {!(fontsReady || fontError) ? <View style={styles.center}><ActivityIndicator color={palette.lens} /></View>
           : !revealDone || !ready ? <LogoReveal onDone={finishReveal} />
-          : session ? <Home email={session.user.email ?? ''} choice={choice} onChoice={pick} /> : <Login />}
+          : session ? <Gatekeeper email={session.user.email ?? ''} choice={choice} onChoice={pick} /> : <Guest />}
       </SafeAreaView>
     </ThemeContext.Provider>
   );
@@ -84,6 +86,62 @@ function Icon({ name, size = 22, color }: { name: IconName; size?: number; color
   return <Ionicons name={name} size={size} color={color ?? p.text} />;
 }
 
+// ---------------------------------------------------------------- before sign-in
+type GuestView = 'welcome' | 'login' | 'apply';
+
+function Guest() {
+  const [view, setView] = useState<GuestView>('welcome');
+  return view === 'login' ? <Login onBack={() => setView('welcome')} onApply={() => setView('apply')} />
+    : view === 'apply' ? <Apply onBack={() => setView('welcome')} onSignIn={() => setView('login')} />
+    : <Welcome onSignIn={() => setView('login')} onApply={() => setView('apply')} />;
+}
+
+// ---------------------------------------------------------------- signed in, but is full access open?
+const ACCESS_REFRESH_SECONDS = 30;
+
+/** Full access (both approvals) opens the live app; until then people see where their application stands. */
+function Gatekeeper({ email, choice, onChoice }: { email: string; choice: ThemeChoice; onChoice: (c: ThemeChoice) => void }) {
+  const p = useTheme();
+  const s = useStyles();
+  const [status, setStatus] = useState<AccessStatus | null>(null);
+  const [error, setError] = useState('');
+  const [refreshing, setRefreshing] = useState(false);
+  const [profileName, setProfileName] = useState('');
+  const full = hasFullAccess(status);
+
+  const check = useCallback(async () => {
+    try { setStatus(await fetchAccessStatus()); setError(''); }
+    catch (failure) {
+      if (failure instanceof ApiError && failure.status === 401) { await supabase.auth.signOut(); return; }
+      setError(failure instanceof ApiError ? failure.message : 'Could not check your application.');
+    }
+  }, []);
+
+  useEffect(() => { check(); }, [check]);
+  useEffect(() => {
+    if (full) return;
+    const timer = setInterval(check, ACCESS_REFRESH_SECONDS * 1000);
+    return () => clearInterval(timer);
+  }, [full, check]);
+  useEffect(() => { fetchProfile().then((x) => setProfileName(x.full_name.split(' ')[0] ?? '')).catch(() => undefined); }, []);
+
+  if (full) return <Home email={email} choice={choice} onChoice={onChoice} onRevoked={() => { setStatus(null); check(); }} />;
+  if (!status && !error) return <View style={s.center}><ActivityIndicator color={p.lens} /></View>;
+  if (!status) {
+    return (
+      <View style={s.center}>
+        <Text style={[s.dim, { textAlign: 'center', marginBottom: 16 }]}>{error}</Text>
+        <Press style={s.button} onPress={check}><Text style={s.buttonText}>Try again</Text></Press>
+        <Press style={{ padding: 16 }} onPress={() => supabase.auth.signOut()}><Text style={s.dim}>Sign out</Text></Press>
+      </View>
+    );
+  }
+  return (
+    <StatusPage email={email} name={profileName} status={status} error={error} refreshing={refreshing}
+      onRefresh={async () => { setRefreshing(true); await check(); setRefreshing(false); }} onSignOut={() => supabase.auth.signOut()} />
+  );
+}
+
 // ---------------------------------------------------------------- sign in
 const ASIDE_FACTS = [
   'Works with the cameras you already have',
@@ -91,7 +149,7 @@ const ASIDE_FACTS = [
   'Video stays on the school PC or server',
 ];
 
-function Login() {
+function Login({ onBack, onApply }: { onBack: () => void; onApply: () => void }) {
   const p = useTheme();
   const s = useStyles();
   const [email, setEmail] = useState('');
@@ -118,6 +176,9 @@ function Login() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={s.loginScroll} keyboardShouldPersistTaps="handled">
+        <Press onPress={onBack} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 18 }}>
+          <Icon name="chevron-back" size={20} /><Text style={[s.dim, { color: p.text }]}>Back</Text>
+        </Press>
         <View style={s.loginBrand}>
           <LogoMark size={34} />
           <Text style={s.loginWordmark}>CampusGuard</Text>
@@ -162,7 +223,7 @@ function Login() {
           <Text style={s.muted}>Your email and password are used only to sign you in and check your approval.</Text>
         </Frost>
 
-        <Press onPress={() => Linking.openURL(API_BASE)} style={{ paddingVertical: 20, alignItems: 'center' }}>
+        <Press onPress={onApply} style={{ paddingVertical: 20, alignItems: 'center' }}>
           <Text style={s.dim}>No account yet? <Text style={{ color: p.text, fontFamily: fonts.bodyBold }}>Request access</Text></Text>
         </Press>
         <Text style={[s.muted, { textAlign: 'center' }]}>Version {APP_VERSION}</Text>
@@ -172,7 +233,7 @@ function Login() {
 }
 
 // ---------------------------------------------------------------- signed in
-function Home({ email, choice, onChoice }: { email: string; choice: ThemeChoice; onChoice: (c: ThemeChoice) => void }) {
+function Home({ email, choice, onChoice, onRevoked }: { email: string; choice: ThemeChoice; onChoice: (c: ThemeChoice) => void; onRevoked: () => void }) {
   const p = useTheme();
   const s = useStyles();
   const [tab, setTab] = useState<Tab>('overview');
@@ -222,6 +283,7 @@ function Home({ email, choice, onChoice }: { email: string; choice: ThemeChoice;
     } catch (failure) {
       setError(failure instanceof ApiError ? failure.message : 'Could not load data.');
       if (failure instanceof ApiError && failure.status === 401) await supabase.auth.signOut();
+      if (failure instanceof ApiError && failure.status === 403) onRevoked();
     } finally {
       setNow(Date.now());
       loading.current = false;
