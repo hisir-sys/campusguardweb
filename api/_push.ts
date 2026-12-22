@@ -68,13 +68,13 @@ async function accessToken(account: ServiceAccount): Promise<string | null> {
 }
 
 /** Returns the tokens Firebase says no longer exist, so the caller can delete them. */
-export async function sendPush(tokens: string[], message: { title: string; body: string } | null): Promise<string[]> {
+export async function sendPush(tokens: string[], message: { title: string; body: string } | null, stats?: { sent: number; failed: number }): Promise<string[]> {
   if (!tokens.length || !message) return []
   const account = readServiceAccount()
-  if (!account) { console.error('Push skipped: FIREBASE_SERVICE_ACCOUNT is not set or is not valid JSON.'); return [] }
+  if (!account) { console.error('Push skipped: FIREBASE_SERVICE_ACCOUNT is not set or is not valid JSON.'); if (stats) stats.failed += tokens.length; return [] }
   try {
     const bearer = await accessToken(account)
-    if (!bearer) return []
+    if (!bearer) { if (stats) stats.failed += tokens.length; return [] }
     const dead: string[] = []
     await Promise.all(tokens.map(async token => {
       const response = await fetch(`https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`, {
@@ -88,7 +88,8 @@ export async function sendPush(tokens: string[], message: { title: string; body:
         } }),
         signal: AbortSignal.timeout(8000),
       })
-      if (response.ok) return
+      if (response.ok) { if (stats) stats.sent++; return }
+      if (stats) stats.failed++
       const text = await response.text().catch(() => '')
       if (response.status === 404 || /UNREGISTERED|NOT_FOUND|INVALID_ARGUMENT/.test(text)) dead.push(token)
       else console.error('Push send failed:', response.status, text.slice(0, 200))

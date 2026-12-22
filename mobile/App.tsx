@@ -15,7 +15,7 @@ import { Outfit_500Medium, Outfit_600SemiBold } from '@expo-google-fonts/outfit'
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { JetBrainsMono_500Medium } from '@expo-google-fonts/jetbrains-mono';
 import type { Session } from '@supabase/supabase-js';
-import { ApiError, fetchAccessStatus, fetchProfile, fetchSyncData, saveProfile, supabase, unregisterPushToken } from './src/api';
+import { ApiError, fetchAccessStatus, fetchProfile, sendTestAlert, fetchSyncData, saveProfile, supabase, unregisterPushToken } from './src/api';
 import { alertsByBucket, freshIncidents, LEVEL, notificationFor, worstOf, guardStatus, hotspots } from './src/alerts';
 import { API_BASE, REFRESH_SECONDS } from './src/config';
 import { hasFullAccess, type AccessStatus } from './src/access';
@@ -839,6 +839,12 @@ function Account({ email, name, alertState, version, update, updateNote, onCheck
   const s = useStyles();
   const [editing, setEditing] = useState(false);
   const [confirmOut, setConfirmOut] = useState(false);
+  const [testNote, setTestNote] = useState('');
+  const runTest = async () => {
+    setTestNote('Sending…');
+    try { await sendTestAlert(); setTestNote('Sent. It should reach this phone in a few seconds.'); }
+    catch (failure) { setTestNote(failure instanceof ApiError ? failure.message : 'Could not send the test.'); }
+  };
   const shownName = profile?.full_name || name || 'Your account';
   const numbers = profile?.alert_phones ?? [];
   return (
@@ -870,6 +876,7 @@ function Account({ email, name, alertState, version, update, updateNote, onCheck
           <Text style={s.title}>Appearance</Text>
           <Seg options={[{ key: 'auto', label: 'Auto' }, { key: 'light', label: 'Light' }, { key: 'dark', label: 'Dark' }]} value={choice} onChange={onChoice} />
         </View>
+        <SettingRow icon="paper-plane-outline" title="Send a test alert" value={testNote || 'Check that alerts reach this phone'} onPress={runTest} />
         <SettingRow icon="phone-portrait-outline" title={`CampusGuard ${version}`}
           value={progress !== null ? `Downloading… ${Math.round(progress * 100)}%` : update ? `Version ${update.version} is ready to install` : updateNote || 'Tap to check for updates'}
           onPress={update ? onInstall : onCheckUpdate} tint={update ? p.good : undefined} />

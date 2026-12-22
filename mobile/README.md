@@ -27,3 +27,8 @@ Only people with **both** approvals (account + payment) reach the live app.
 - Both approved: the existing app. If the server later answers 403 the app returns to the status page.
 
 The server stays the authority: every data endpoint already refuses users without both approvals.
+
+## Safety checks (2.3.0)
+
+- **Send a test alert** (Account tab): sends a push through Firebase to the signed-in phone, so you can prove alerts work before relying on them.
+- **School PC offline** alert: `api/offline-check.ts`, run every 5 minutes by a Supabase schedule. Setup: add `CRON_SECRET` in Vercel, then run `supabase/pc-offline-alerts.sql` (replace the two placeholders). A PC silent for 10 minutes gets one notification and is re-armed when it reports again.

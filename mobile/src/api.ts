@@ -46,6 +46,8 @@ export const registerPushToken = (token: string, platform: string) =>
 export const unregisterPushToken = (token: string) =>
   call('/api/push-register', { method: 'DELETE', body: JSON.stringify({ token }) });
 
+export const sendTestAlert = (): Promise<{ ok: boolean; sent: number }> => call('/api/push-test', { method: 'POST', body: '{}' });
+
 export const fetchProfile = (): Promise<Profile> => call('/api/profile');
 
 export const saveProfile = (details: Pick<Profile, 'full_name' | 'school_name' | 'phone' | 'alert_phones'>): Promise<Profile> =>
