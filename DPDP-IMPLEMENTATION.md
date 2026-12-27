@@ -1,4 +1,4 @@
-# CampusGuard — DPDP implementation status
+# Retra — DPDP implementation status
 
 Last reviewed: 15 November 2026 (notice version `2026-11-15`)
 
@@ -38,7 +38,7 @@ The website sync endpoint is intended for metadata only. It is not intended to r
 
 ## DPDP commencement context
 
-The Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025 have phased commencement under the Gazette notifications of 13 November 2025: the Board and definitions (Rules 1, 2, 17 to 21) took effect on publication; consent managers (Rule 4) follow on **13 November 2026**; and the notice, security, breach, erasure, children and rights rules (Rules 3, 5 to 16, 22, 23) together with the Act's Data Fiduciary duties and penalties are scheduled from **13 May 2027**. A proposal to shorten the 18 months to 12 was published in January 2026; as of this review it had not been confirmed in the Gazette, so check the Gazette before relying on either date. Do not describe CampusGuard as “DPDP certified” or claim that every provision is already in force. Re-check the Gazette and applicable amendments before launch or legal reliance.
+The Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025 have phased commencement under the Gazette notifications of 13 November 2025: the Board and definitions (Rules 1, 2, 17 to 21) took effect on publication; consent managers (Rule 4) follow on **13 November 2026**; and the notice, security, breach, erasure, children and rights rules (Rules 3, 5 to 16, 22, 23) together with the Act's Data Fiduciary duties and penalties are scheduled from **13 May 2027**. A proposal to shorten the 18 months to 12 was published in January 2026; as of this review it had not been confirmed in the Gazette, so check the Gazette before relying on either date. Do not describe Retra as “DPDP certified” or claim that every provision is already in force. Re-check the Gazette and applicable amendments before launch or legal reliance.
 
 The Rules' notice framework calls for a clear, standalone notice that identifies the personal data and the specific purposes, and explains how consent can be withdrawn and rights/grievances can be exercised. The website policy is structured to provide those particulars for the data visible in this repository.
 
@@ -46,11 +46,11 @@ The Rules' notice framework calls for a clear, standalone notice that identifies
 
 These items need real operational decisions and/or owner-provided details:
 
-1. **Legal operator identity:** publish the actual legal entity / proprietor name and a valid postal address. The repository currently identifies the operator only as “CampusGuard”.
+1. **Legal operator identity:** publish the actual legal entity / proprietor name and a valid postal address. The repository currently identifies the operator only as “Retra”.
 2. **Provider locations:** verify the configured Supabase project region, Vercel deployment region, backup location and any relevant cross-border support access. Update the notice only with verified facts.
 3. **Website retention schedule:** choose and implement retention periods for unapproved applications, inquiries, account records, synced metadata, security logs and backups. The desktop app now has school-controlled retention, but the website still has no automatic deletion job. Suggested starting point for you to confirm: rejected or abandoned applications 12 months, inquiries 24 months, synced incident metadata 12 months after the school stops using the account, with deletion done by a scheduled Supabase job.
 4. **Rights/deletion workflow:** define who receives requests, how identity is verified, how requests are tracked, and how deletion propagates to Auth, database rows, storage and backups. The current policy accurately says requests are manual.
-5. **School/customer contracts:** document whether each school is the Data Fiduciary and CampusGuard acts as a Data Processor, or whether roles differ. Put instructions, permitted purposes, security, retention, breach escalation and deletion obligations in the agreement.
+5. **School/customer contracts:** document whether each school is the Data Fiduciary and Retra acts as a Data Processor, or whether roles differ. Put instructions, permitted purposes, security, retention, breach escalation and deletion obligations in the agreement.
 6. ~~Desktop sync choice~~ — **done** (see above).
 7. **Incident response:** define an owner, escalation path, evidence handling and notification procedure for personal-data breaches. Rule 7 needs notice to each affected person without delay, and to the Data Protection Board immediately plus full details within 72 hours.
 8. **Contact details:** confirm that `campusguard43@gmail.com` is monitored for privacy requests and publish the legal entity/address alongside it. Rule 9 asks the Data Fiduciary to publish the title and contact details of a person who answers questions about processing; the policy currently names the role "privacy contact" only, so add the person's title once decided.

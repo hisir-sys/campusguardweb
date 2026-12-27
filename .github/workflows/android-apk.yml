@@ -44,13 +44,13 @@ jobs:
       - name: Name the file
         run: |
           TAG="mobile-v$(node -p "require('./app.json').expo.version")"
-          cp android/app/build/outputs/apk/release/app-release.apk "CampusGuard-${TAG}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "Retra-${TAG}.apk"
           echo "TAG=${TAG}" >> "$GITHUB_ENV"
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" "CampusGuard-${TAG}.apk" --repo "${{ github.repository }}" \
-            --title "CampusGuard phone app ${TAG#mobile-}" \
-            --notes "Android app. Download the .apk on your phone and open it (allow installs from this source when asked). Sign in with your CampusGuard account." \
-            --target "${{ github.sha }}" || gh release upload "$TAG" "CampusGuard-${TAG}.apk" --clobber --repo "${{ github.repository }}"
+          gh release create "$TAG" "Retra-${TAG}.apk" --repo "${{ github.repository }}" \
+            --title "Retra phone app ${TAG#mobile-}" \
+            --notes "Android app. Download the .apk on your phone and open it (allow installs from this source when asked). Sign in with your Retra account." \
+            --target "${{ github.sha }}" || gh release upload "$TAG" "Retra-${TAG}.apk" --clobber --repo "${{ github.repository }}"

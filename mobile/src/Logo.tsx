@@ -1,9 +1,9 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, Platform, Text, View } from 'react-native';
 import { fonts, useTheme } from './useTheme';
 
-// The CampusGuard mark: three rounded pills and a dot, drawn from the same 100-unit design the desktop app uses.
+// The Retra mark: three rounded pills and a dot, drawn from the same 100-unit design the desktop app uses.
 const PILLS = {
   top: { x: 20, y: 6, w: 74, h: 26 },
   bottom: { x: 20, y: 68, w: 74, h: 26 },
@@ -32,7 +32,7 @@ const SPLASH = {
   dark: { bg: '#0A0A0B', fg: '#F5F5F7', mute: '#9A9AA2', line: '#2A2A2E' },
   light: { bg: '#E4E4E7', fg: '#0B0B0D', mute: '#6B6B73', line: '#C9C9CF' },
 };
-const WORDMARK = 'CampusGuard';
+const WORDMARK = 'Retra';
 const TAGLINE = 'AI FIGHT DETECTION';
 /** Seconds the reveal plays before the app takes over (the desktop animation, held a little). */
 export const REVEAL_SECONDS = 4.0;

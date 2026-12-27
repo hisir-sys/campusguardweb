@@ -1,7 +1,7 @@
--- CampusGuard website database setup
+-- Retra website database setup
 -- Run this complete script in Supabase Dashboard -> SQL Editor.
 -- The schema additions and legacy migration are designed to be safe to re-run.
--- Run against the existing CampusGuard project, not an empty/new project.
+-- Run against the existing Retra project, not an empty/new project.
 
 -- ---------------------------------------------------------------------------
 -- 1. One application with two independent owner approvals

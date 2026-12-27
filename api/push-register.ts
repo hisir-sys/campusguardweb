@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import { createClient } from '@supabase/supabase-js'
 import { tooManyRequests, withinLimit } from './_guard.js'
 
@@ -32,7 +32,7 @@ export default async function handler(req: any, res: any) {
     const { data: access, error: accessError } = await db.from('access_applications').select('login_status,payment_status,status').eq('auth_user_id', auth.user.id).maybeSingle()
     if (accessError) return res.status(503).json({ error: 'Could not verify your account.' })
     const loginApproved = access?.login_status === 'approved' || (!access?.login_status && access?.status === 'approved')
-    if (!loginApproved || access?.payment_status !== 'approved') return res.status(403).json({ error: 'Both login and payment approvals are required for CampusGuard access.' })
+    if (!loginApproved || access?.payment_status !== 'approved') return res.status(403).json({ error: 'Both login and payment approvals are required for Retra access.' })
 
     const platform = body?.platform === 'ios' ? 'ios' : 'android'
     // upsert on the token: a phone that signs in as someone else moves to that account.

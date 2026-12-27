@@ -6,10 +6,10 @@ the link opens `/reset-password`). These two dashboard steps make the email come
 1. Gmail: turn on 2-Step Verification for campusguard43@gmail.com, then create an App password
    (Google Account → Security → App passwords). Use that 16-character password below, never the normal one.
 2. Supabase → Authentication → Emails → SMTP Settings → Enable custom SMTP:
-   - Sender email: campusguard43@gmail.com   Sender name: CampusGuard
+   - Sender email: campusguard43@gmail.com   Sender name: Retra
    - Host: smtp.gmail.com   Port: 465   Username: campusguard43@gmail.com   Password: the app password
 3. Supabase → Authentication → Emails → Templates → "Reset Password": set Subject to
-   `Reset your CampusGuard password` and paste the contents of `recovery.html`.
+   `Reset your Retra password` and paste the contents of `recovery.html`.
 4. Supabase → Authentication → URL Configuration: Site URL = https://campusguardweb.vercel.app and add
    https://campusguardweb.vercel.app/reset-password to Redirect URLs.
 5. Test: Forgot password on the website with an approved account's email.

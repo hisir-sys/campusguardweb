@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 // What people see before they have full access: the welcome page, the application form and the status page.
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable as RNPressable, RefreshControl, ScrollView, Text, TextInput, View } from 'react-native';
@@ -13,7 +13,7 @@ import { Frost, Press, Reveal } from './ui';
 import { fonts, useTheme } from './useTheme';
 
 const WHATSAPP = 'https://wa.me/917003276998';
-const EMAIL = 'mailto:campusguard43@gmail.com?subject=CampusGuard%20enquiry';
+const EMAIL = 'mailto:campusguard43@gmail.com?subject=Retra%20enquiry';
 const chat = (text: string) => `${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 function useS() {
@@ -22,7 +22,7 @@ function useS() {
 }
 
 const FEATURES: { icon: React.ComponentProps<typeof Ionicons>['name']; title: string; text: string }[] = [
-  { icon: 'videocam-outline', title: 'Works with the cameras you have', text: 'No new hardware. CampusGuard reads your existing CCTV.' },
+  { icon: 'videocam-outline', title: 'Works with the cameras you have', text: 'No new hardware. Retra reads your existing CCTV.' },
   { icon: 'flash-outline', title: 'Spots a fight as it starts', text: 'AI watches every camera so nobody has to watch dozens of screens.' },
   { icon: 'notifications-outline', title: 'Tells the right person, quickly', text: 'Alerts reach staff on WhatsApp and in this app, with a video clip.' },
   { icon: 'document-text-outline', title: 'Evidence for a fair review', text: 'Every incident is logged with a timeline so people, not the AI, decide what happened.' },
@@ -44,7 +44,7 @@ const PLANS = [
 
 function Brand() {
   const { s } = useS();
-  return <View style={s.loginBrand}><LogoMark size={34} /><Text style={s.loginWordmark}>CampusGuard</Text></View>;
+  return <View style={s.loginBrand}><LogoMark size={34} /><Text style={s.loginWordmark}>Retra</Text></View>;
 }
 
 function Contact({ topic }: { topic: string }) {
@@ -65,7 +65,7 @@ export function Welcome({ onSignIn, onApply }: { onSignIn: () => void; onApply: 
       <Reveal>
         <Brand />
         <Text style={s.loginHeadline}>Spot a fight as it starts.</Text>
-        <Text style={[s.dim, { marginBottom: 22 }]}>CampusGuard turns the CCTV cameras your school already has into an always-on safety layer. It watches every feed, and tells the right person the moment a fight begins.</Text>
+        <Text style={[s.dim, { marginBottom: 22 }]}>Retra turns the CCTV cameras your school already has into an always-on safety layer. It watches every feed, and tells the right person the moment a fight begins.</Text>
         <View style={{ gap: 10 }}>
           <Press style={s.button} onPress={onApply}><Text style={s.buttonText}>Apply for access</Text></Press>
           <Press style={[s.button, s.buttonGhost]} onPress={onSignIn}><Text style={[s.buttonText, s.buttonGhostText]}>Sign in</Text></Press>
@@ -108,7 +108,7 @@ export function Welcome({ onSignIn, onApply }: { onSignIn: () => void; onApply: 
       </View>
 
       <Text style={s.section}>Talk to us</Text>
-      <View style={{ marginTop: 10 }}><Contact topic="Hello CampusGuard, I'd like to know more about your plans." /></View>
+      <View style={{ marginTop: 10 }}><Contact topic="Hello Retra, I'd like to know more about your plans." /></View>
       <Press onPress={() => Linking.openURL(`${API_BASE}/privacy`)} style={{ paddingVertical: 22, alignItems: 'center' }}>
         <Text style={s.muted}>Privacy Policy</Text>
       </Press>
@@ -180,7 +180,7 @@ export function Apply({ onBack, onSignIn }: { onBack: () => void; onSignIn: () =
             })}
           </View>
 
-          <Text style={s.fieldLabel}>What would you like to use CampusGuard for? (optional)</Text>
+          <Text style={s.fieldLabel}>What would you like to use Retra for? (optional)</Text>
           <TextInput style={[s.input, { minHeight: 84, textAlignVertical: 'top' }]} multiline maxLength={2000} placeholder="Number of cameras, what you want to watch over…" placeholderTextColor={p.muted} value={form.purpose} onChangeText={set('purpose')} />
 
           <Text style={s.fieldLabel}>Password (12–72 characters)</Text>
@@ -255,7 +255,7 @@ export function StatusPage({ email, name, status, refreshing, onRefresh, onSignO
 
       <Text style={s.section}>{waitingOnPayment ? 'Arrange payment' : 'Need help?'}</Text>
       <View style={{ marginTop: 10 }}>
-        <Contact topic={`Hello CampusGuard, I applied with ${email}. ${waitingOnPayment ? "I'd like to agree my plan and arrange payment." : 'Could you tell me where my application stands?'}`} />
+        <Contact topic={`Hello Retra, I applied with ${email}. ${waitingOnPayment ? "I'd like to agree my plan and arrange payment." : 'Could you tell me where my application stands?'}`} />
       </View>
 
       <Text style={s.section}>What you will get</Text>

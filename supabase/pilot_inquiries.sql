@@ -1,4 +1,4 @@
--- Run this in Supabase SQL Editor for the CampusGuard pilot inquiry form.
+-- Run this in Supabase SQL Editor for the Retra pilot inquiry form.
 -- The service-role key is used only by the server-side API; no public table access is granted.
 -- This script is safe to re-run and upgrades the older three-topic constraint.
 

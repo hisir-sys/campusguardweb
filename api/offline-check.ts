@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 /**
  * "School PC offline" alert. Called every few minutes by a Supabase schedule (supabase/pc-offline-alerts.sql)
  * with the secret in the x-cron-secret header. A PC that has not reported for OFFLINE_AFTER_MINUTES gets

@@ -1,4 +1,4 @@
-# CampusGuard phone app
+# Retra phone app
 
 **Know your school's cameras are healthy, and get told the moment something happens.**
 
@@ -22,7 +22,7 @@ Alerts to a closed app use Firebase Cloud Messaging: `google-services.json` is b
 
 Only people with **both** approvals (account + payment) reach the live app.
 
-- Not signed in: `Welcome` (what CampusGuard does, how access works, plans, contact) → `Apply` (creates the account and application through `/api/access-applications`) or `Login`.
+- Not signed in: `Welcome` (what Retra does, how access works, plans, contact) → `Apply` (creates the account and application through `/api/access-applications`) or `Login`.
 - Signed in without full access: `StatusPage` shows the two approvals from `/api/access-status`, refreshes every 30 s and on pull-down, and links to WhatsApp to arrange payment.
 - Both approved: the existing app. If the server later answers 403 the app returns to the status page.
 

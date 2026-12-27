@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import { AppState, Platform } from 'react-native';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
@@ -37,7 +37,7 @@ export async function setupAlerts(): Promise<AlertSetup> {
     }
     const current = await Notifications.getPermissionsAsync();
     const granted = current.granted || (await Notifications.requestPermissionsAsync()).granted;
-    if (!granted) return { allowed: false, token: null, message: 'Notifications are off for CampusGuard. Turn them on in the phone settings.' };
+    if (!granted) return { allowed: false, token: null, message: 'Notifications are off for Retra. Turn them on in the phone settings.' };
 
     if (!Device.isDevice || Platform.OS !== 'android') return { allowed: true, token: null, message: WHILE_OPEN };
     try {

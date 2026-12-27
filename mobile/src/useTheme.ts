@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import { createContext, useContext } from 'react';
 import { DARK, type Palette } from './theme';
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import { Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as IntentLauncher from 'expo-intent-launcher';
@@ -8,7 +8,7 @@ import type { UpdateInfo } from './update';
 export async function downloadAndInstall(update: UpdateInfo, onProgress: (fraction: number) => void): Promise<string | null> {
   if (Platform.OS !== 'android') return 'Updating inside the app works on Android only.';
   try {
-    const target = `${FileSystem.cacheDirectory}CampusGuard-${update.version}.apk`;
+    const target = `${FileSystem.cacheDirectory}Retra-${update.version}.apk`;
     await FileSystem.deleteAsync(target, { idempotent: true });
     const download = FileSystem.createDownloadResumable(update.apkUrl, target, {}, ({ totalBytesWritten, totalBytesExpectedToWrite }) => {
       if (totalBytesExpectedToWrite > 0) onProgress(totalBytesWritten / totalBytesExpectedToWrite);

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator, Animated, AppState, Easing, StyleSheet, FlatList, KeyboardAvoidingView, LayoutAnimation, Linking, Modal, PanResponder, Platform, Pressable as RNPressable, RefreshControl, SafeAreaView,
@@ -181,10 +181,10 @@ function Login({ onBack, onApply }: { onBack: () => void; onApply: () => void })
         </Press>
         <View style={s.loginBrand}>
           <LogoMark size={34} />
-          <Text style={s.loginWordmark}>CampusGuard</Text>
+          <Text style={s.loginWordmark}>Retra</Text>
         </View>
         <Text style={s.loginHeadline}>Spot a fight as it starts.</Text>
-        <Text style={[s.muted, { marginBottom: 16 }]}>CampusGuard watches your existing CCTV and tells the right person, quickly.</Text>
+        <Text style={[s.muted, { marginBottom: 16 }]}>Retra watches your existing CCTV and tells the right person, quickly.</Text>
         <View style={{ gap: 10, marginBottom: 24 }}>
           {ASIDE_FACTS.map((fact) => (
             <View key={fact} style={s.factRow}><View style={s.factDot} /><Text style={s.dim}>{fact}</Text></View>
@@ -313,7 +313,7 @@ function Home({ email, choice, onChoice, onRevoked }: { email: string; choice: T
     setUpdateNote(''); setProgress(0);
     const failure = await downloadAndInstall(update, setProgress);
     setProgress(null);
-    setUpdateNote(failure ?? 'Installer opened. Tap Install, then open CampusGuard again.');
+    setUpdateNote(failure ?? 'Installer opened. Tap Install, then open Retra again.');
   };
 
   useEffect(() => {
@@ -368,7 +368,7 @@ function Home({ email, choice, onChoice, onRevoked }: { email: string; choice: T
               onAlerts={() => setTab('alerts')} update={update} progress={progress} updateNote={updateNote} onInstall={install} />
           ) : tab === 'alerts' ? <Alerts incidents={data.incidents} now={now} refreshing={refreshing} onRefresh={onRefresh} onScroll={onScroll} />
           : <Account email={email} name={name} alertState={alertState} version={APP_VERSION} update={update} updateNote={updateNote}
-              onScroll={onScroll} notifyOn={notifyOn} onNotify={onNotify} onCheckUpdate={() => { lookForUpdate(true).then(() => showToast('CampusGuard is up to date')); }} onInstall={install} progress={progress} choice={choice} onChoice={onChoice} onSignOut={signOut} profile={profile} onProfile={(next) => { setProfile(next); showToast('Details saved'); }} />}
+              onScroll={onScroll} notifyOn={notifyOn} onNotify={onNotify} onCheckUpdate={() => { lookForUpdate(true).then(() => showToast('Retra is up to date')); }} onInstall={install} progress={progress} choice={choice} onChoice={onChoice} onSignOut={signOut} profile={profile} onProfile={(next) => { setProfile(next); showToast('Details saved'); }} />}
         </Reveal>
       </View>
       </BlurTargetView>
@@ -376,7 +376,7 @@ function Home({ email, choice, onChoice, onRevoked }: { email: string; choice: T
       <BlurTargetContext.Provider value={targetReady ? homeTarget : null}>
       <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 54, opacity: topbar }}>
         <Frost blur glow={false} intensity={70} tint={p.navGlass} style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: p.line }}>
-          <Text style={{ color: p.text, fontFamily: fonts.bodyBold, fontSize: 17 }}>{tab === 'overview' ? 'CampusGuard' : tab === 'alerts' ? 'Alerts' : 'Account'}</Text>
+          <Text style={{ color: p.text, fontFamily: fonts.bodyBold, fontSize: 17 }}>{tab === 'overview' ? 'Retra' : tab === 'alerts' ? 'Alerts' : 'Account'}</Text>
         </Frost>
       </Animated.View>
 
@@ -603,7 +603,7 @@ function Overview({ data, now, name, live, refreshing, onRefresh, onRefreshTap, 
           <Frost style={s.card}>
             <Text style={s.label}>GET STARTED</Text>
             <Text style={[s.h2, { marginTop: 4 }]}>Connect your first school PC</Text>
-            <Text style={[s.muted, { marginTop: 6 }]}>Open the CampusGuard desktop app, go to Settings and turn on cloud sync with this same account. Your cameras and alerts will appear here within a minute.</Text>
+            <Text style={[s.muted, { marginTop: 6 }]}>Open the Retra desktop app, go to Settings and turn on cloud sync with this same account. Your cameras and alerts will appear here within a minute.</Text>
           </Frost>
         ) : (
           <Reveal index={2}>
@@ -877,7 +877,7 @@ function Account({ email, name, alertState, version, update, updateNote, onCheck
           <Seg options={[{ key: 'auto', label: 'Auto' }, { key: 'light', label: 'Light' }, { key: 'dark', label: 'Dark' }]} value={choice} onChange={onChoice} />
         </View>
         <SettingRow icon="paper-plane-outline" title="Send a test alert" value={testNote || 'Check that alerts reach this phone'} onPress={runTest} />
-        <SettingRow icon="phone-portrait-outline" title={`CampusGuard ${version}`}
+        <SettingRow icon="phone-portrait-outline" title={`Retra ${version}`}
           value={progress !== null ? `Downloading… ${Math.round(progress * 100)}%` : update ? `Version ${update.version} is ready to install` : updateNote || 'Tap to check for updates'}
           onPress={update ? onInstall : onCheckUpdate} tint={update ? p.good : undefined} />
         <SettingRow icon="chatbubble-ellipses-outline" title="Help and support" value="Chat with us on WhatsApp" onPress={() => Linking.openURL(SUPPORT_URL)} last />

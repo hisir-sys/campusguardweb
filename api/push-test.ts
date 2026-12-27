@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 // "Send a test alert": proves the whole alert path (website -> Firebase -> this phone) works.
 import { createClient } from '@supabase/supabase-js'
 import { tooManyRequests, withinLimit } from './_guard.js'
@@ -21,14 +21,14 @@ export default async function handler(req: any, res: any) {
     const { data: access, error: accessError } = await db.from('access_applications').select('login_status,payment_status,status').eq('auth_user_id', auth.user.id).maybeSingle()
     if (accessError) return res.status(503).json({ error: 'Could not verify your account.' })
     const loginApproved = access?.login_status === 'approved' || (!access?.login_status && access?.status === 'approved')
-    if (!loginApproved || access?.payment_status !== 'approved') return res.status(403).json({ error: 'Both login and payment approvals are required for CampusGuard access.' })
+    if (!loginApproved || access?.payment_status !== 'approved') return res.status(403).json({ error: 'Both login and payment approvals are required for Retra access.' })
     if (!await withinLimit(db, req, 'push-test', 10, 3600, auth.user.id)) return tooManyRequests(res, 600)
 
     const { data: devices } = await db.from('push_devices').select('token').eq('user_id', auth.user.id).limit(20)
     const tokens = (devices ?? []).map((d: any) => d.token)
     if (!tokens.length) return res.status(409).json({ error: 'No phone is registered for alerts yet. Turn on alert notifications first.' })
     const stats = { sent: 0, failed: 0 }
-    const dead = await sendPush(tokens, { title: 'CampusGuard test alert', body: 'If you can read this, alerts reach this phone.' }, stats)
+    const dead = await sendPush(tokens, { title: 'Retra test alert', body: 'If you can read this, alerts reach this phone.' }, stats)
     if (dead.length) await db.from('push_devices').delete().in('token', dead)
     if (!stats.sent) return res.status(502).json({ error: 'Firebase did not accept the test. Check the Firebase key on the website.' })
     return res.status(200).json({ ok: true, sent: stats.sent })

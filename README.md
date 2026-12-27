@@ -1,8 +1,8 @@
-# CampusGuard Website
+# Retra Website
 
-**The front door to CampusGuard: where a school signs up, manages its account and sees how its cameras are doing.**
+**The front door to Retra: where a school signs up, manages its account and sees how its cameras are doing.**
 
-CampusGuard watches a school's existing CCTV for fights and alerts staff within seconds. The [desktop app](https://github.com/hisir-sys/campusguard) does the watching. This website and the phone app are how people get access and stay informed.
+Retra watches a school's existing CCTV for fights and alerts staff within seconds. The [desktop app](https://github.com/hisir-sys/campusguard) does the watching. This website and the phone app are how people get access and stay informed.
 
 ## The problem
 
@@ -18,7 +18,7 @@ Schools need to trust a safety product before they install it on their cameras. 
 
 ## The phone app
 
-![CampusGuard phone app](docs/app-overview.png)
+![Retra phone app](docs/app-overview.png)
 
 *Demo data.*
 
@@ -44,4 +44,4 @@ Questions or a pilot: WhatsApp +91 70032 76998.
 
 ## Licence
 
-Copyright (c) 2026 CampusGuard. All rights reserved. This is proprietary software, not open source. Seeing it here does not give anyone the right to use, copy or share it. See [LICENSE](LICENSE).
+Copyright (c) 2026 Retra. All rights reserved. This is proprietary software, not open source. Seeing it here does not give anyone the right to use, copy or share it. See [LICENSE](LICENSE).

@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import { createClient } from '@supabase/supabase-js'
 
 export default async function handler(req: any, res: any) {
@@ -21,8 +21,11 @@ export default async function handler(req: any, res: any) {
     const approved = loginStatus === 'approved' && paymentStatus === 'approved'
     let downloadAvailable = false
     if (approved) {
-      const { data: file } = await db.storage.from('campusguard-downloads').createSignedUrl('CampusGuard.exe', 90)
-      downloadAvailable = Boolean(file?.signedUrl)
+      // Installer is stored as Retra.exe; the pre-rename CampusGuard.exe still works until it is replaced.
+      for (const name of ['Retra.exe', 'CampusGuard.exe']) {
+        const { data: file } = await db.storage.from('campusguard-downloads').createSignedUrl(name, 90)
+        if (file?.signedUrl) { downloadAvailable = true; break }
+      }
     }
     return res.status(200).json({ login_status: loginStatus, payment_status: paymentStatus, access_granted: approved, downloadAvailable })
   } catch (e) {

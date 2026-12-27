@@ -1,4 +1,4 @@
--- CampusGuard app -> website sync for ANY approved account: schools, institutions or individual users (summary + incident METADATA only; no video, images or file paths).
+-- Retra app -> website sync for ANY approved account: schools, institutions or individual users (summary + incident METADATA only; no video, images or file paths).
 -- Run once in the Supabase SQL Editor.
 
 create table if not exists public.account_servers (

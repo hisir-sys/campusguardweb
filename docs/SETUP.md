@@ -1,6 +1,6 @@
 # Setup and operations
 
-Database, storage, environment and security notes for running the CampusGuard website.
+Database, storage, environment and security notes for running the Retra website.
 
 ## Access approval workflow
 
@@ -15,7 +15,7 @@ Database, storage, environment and security notes for running the CampusGuard we
 - The public, standalone privacy notice is available at `/privacy` and linked in the website footer and both data-submission forms.
 - Access applications and pilot inquiries require an affirmative privacy-notice checkbox. The accepted notice version and timestamp are recorded in Supabase.
 - The policy itemizes the data fields currently visible in this website repository, their purposes, the named service providers, browser session storage, rights/request contact and the current manual deletion process.
-- The notice does not claim that all data is stored in India, that footage is uploaded, or that CampusGuard is DPDP-certified.
+- The notice does not claim that all data is stored in India, that footage is uploaded, or that Retra is DPDP-certified.
 - See [DPDP-IMPLEMENTATION.md](./DPDP-IMPLEMENTATION.md) for the engineering inventory, phased commencement note and remaining operational/legal launch tasks.
 - The policy is based on this repository's implementation. Provider-side telemetry, actual data regions and retention settings must be verified in the live provider accounts.
 
@@ -30,7 +30,7 @@ Database, storage, environment and security notes for running the CampusGuard we
 5. Paste the SQL into the editor and click **Run**.
 6. Confirm the query completes without errors.
 
-The combined script is safe to re-run for its column and index additions. It performs the existing migration from legacy download approvals, so run it against the CampusGuard project that already contains `access_applications` and `download_requests`. Do not run it against an unrelated or empty Supabase project.
+The combined script is safe to re-run for its column and index additions. It performs the existing migration from legacy download approvals, so run it against the Retra project that already contains `access_applications` and `download_requests`. Do not run it against an unrelated or empty Supabase project.
 
 Alternatively, run the two individual migrations in this order:
 
@@ -43,7 +43,7 @@ The privacy migration adds `privacy_notice_version` and `privacy_consent_at` to 
 
 ## Supabase Storage and environment
 
-Keep `campusguard-downloads` as a **private** Storage bucket and upload the installer as `CampusGuard.exe`.
+Keep `campusguard-downloads` as a **private** Storage bucket and upload the installer as `Retra.exe`.
 
 Required server environment variables:
 - `SUPABASE_URL`

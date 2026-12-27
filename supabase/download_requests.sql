@@ -1,4 +1,4 @@
--- CampusGuard private download request schema
+-- Retra private download request schema
 -- Run once in the Supabase SQL Editor.
 
 create table if not exists public.download_requests (
@@ -6,7 +6,7 @@ create table if not exists public.download_requests (
     user_id uuid not null references auth.users(id) on delete cascade,
     user_email text not null,
     user_name text,
-    product text not null default 'CampusGuard for Windows',
+    product text not null default 'Retra for Windows',
     status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
     payment_confirmed boolean not null default false,
     owner_note text,
@@ -24,4 +24,4 @@ alter table public.download_requests enable row level security;
 revoke all on table public.download_requests from anon, authenticated;
 
 -- Create a PRIVATE Storage bucket named campusguard-downloads in the Supabase dashboard.
--- Upload the installer as exactly CampusGuard.exe. Do not make the bucket public.
+-- Upload the installer as exactly Retra.exe. Do not make the bucket public.

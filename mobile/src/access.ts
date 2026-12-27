@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 // Who may see what. No React Native imports here, so the plain logic can be tested with Node.
 // The server is the only thing that really decides (every data endpoint re-checks both approvals);
 // this only picks which screen to show.

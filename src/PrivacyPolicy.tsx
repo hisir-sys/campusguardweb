@@ -1,27 +1,27 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 const updated = '15 November 2026'
 
 export default function PrivacyPolicy() {
   return <main className="privacy-page" id="top">
-    <header className="privacy-header"><a className="brand" href="/" aria-label="CampusGuard home"><img className="brand-image" src="/campusguard-logo.svg" alt="CampusGuard" /></a><a className="button button-outline" href="/">Back to website <span aria-hidden="true">↗</span></a></header>
+    <header className="privacy-header"><a className="brand" href="/" aria-label="Retra home"><img className="brand-image" src="/campusguard-logo.svg" alt="Retra" /></a><a className="button button-outline" href="/">Back to website <span aria-hidden="true">↗</span></a></header>
     <article className="privacy-document">
       <span className="eyebrow">PRIVACY &amp; DATA PROTECTION</span>
       <h1>Privacy Policy</h1>
       <p className="privacy-updated">Last updated: {updated}</p>
-      <p className="privacy-lead">This policy explains what personal data CampusGuard receives through its website and customer portal, why it is used, which service providers help operate the service, and how you can exercise your privacy rights.</p>
-      <div className="privacy-callout"><b>In brief</b><p>CampusGuard’s website collects information you submit in access applications and pilot inquiries, account details needed for sign-in, and limited operational metadata sent by a desktop installation only if the school switches account sync on. Sync is off until then, and can be turned off again at any time in the app. The website is not designed to receive live camera streams, video recordings, images, or incident footage.</p></div>
+      <p className="privacy-lead">This policy explains what personal data Retra receives through its website and customer portal, why it is used, which service providers help operate the service, and how you can exercise your privacy rights.</p>
+      <div className="privacy-callout"><b>In brief</b><p>Retra’s website collects information you submit in access applications and pilot inquiries, account details needed for sign-in, and limited operational metadata sent by a desktop installation only if the school switches account sync on. Sync is off until then, and can be turned off again at any time in the app. The website is not designed to receive live camera streams, video recordings, images, or incident footage.</p></div>
 
       <h2>1. Who is responsible for your data?</h2>
-      <p>For personal data collected through this website, the data controller / Data Fiduciary is the CampusGuard team (“CampusGuard”, “we”, “us”). Questions about how your personal data is processed, and privacy requests, go to the CampusGuard privacy contact at <a href="mailto:campusguard43@gmail.com">campusguard43@gmail.com</a>.</p>
-      <p>The current website identifies the operator as “CampusGuard” but does not publish a registered legal-entity name or postal address. Those details should be added here if CampusGuard operates through a registered company, partnership, or other legal entity.</p>
-      <p>When a school or other institution decides why and how its CCTV footage is used, that institution may be the Data Fiduciary for that footage and CampusGuard may act as its service provider / Data Processor under the institution’s instructions and agreement. The precise roles depend on the deployment and must be documented with each institution.</p>
+      <p>For personal data collected through this website, the data controller / Data Fiduciary is the Retra team (“Retra”, “we”, “us”). Questions about how your personal data is processed, and privacy requests, go to the Retra privacy contact at <a href="mailto:campusguard43@gmail.com">campusguard43@gmail.com</a>.</p>
+      <p>The current website identifies the operator as “Retra” but does not publish a registered legal-entity name or postal address. Those details should be added here if Retra operates through a registered company, partnership, or other legal entity.</p>
+      <p>When a school or other institution decides why and how its CCTV footage is used, that institution may be the Data Fiduciary for that footage and Retra may act as its service provider / Data Processor under the institution’s instructions and agreement. The precise roles depend on the deployment and must be documented with each institution.</p>
 
       <h2>2. Personal data we collect</h2>
       <h3>A. Early-access application and account</h3>
       <ul>
         <li><b>Name</b> — to identify and address the applicant.</li>
         <li><b>Work email address</b> — to create the account, communicate about the application, sign in, and support password recovery.</li>
-        <li><b>Password</b> — supplied to create the account. Authentication is handled by Supabase Auth; CampusGuard’s application database does not store the password as a profile field.</li>
+        <li><b>Password</b> — supplied to create the account. Authentication is handled by Supabase Auth; Retra’s application database does not store the password as a profile field.</li>
         <li><b>Institution / organisation</b> — to understand the applicant’s organisation and evaluate the request.</li>
         <li><b>Role</b> — to understand the applicant’s relationship to the institution or deployment.</li>
         <li><b>Purpose / evaluation description</b> — optional text describing what the applicant wants to evaluate. Please do not enter sensitive personal data.</li>
@@ -62,9 +62,9 @@ export default function PrivacyPolicy() {
 
       <h2>4. CCTV, video and children’s data</h2>
       <p><b>This website is for school and college staff.</b> It is not directed at children, and we do not knowingly collect personal data from anyone under 18 through the application, inquiry, or sign-in forms. If you believe a child’s details were submitted, tell us and we will remove them.</p>
-      <p>CampusGuard is designed around local video analysis in the Windows desktop application. The website sync described above is limited to operational summaries and incident metadata; the website does not request or display live camera streams, video files, images, or incident footage. Footage is intended to remain within the customer’s local environment, and the school decides how long it is kept: under Settings → Storage the app can remove incident clips and incident records automatically after a period the school chooses (the default is to keep them until the school deletes them, and the app asks for confirmation before it starts deleting).</p>
-      <p>Because CampusGuard may be deployed in schools, the desktop application can be used in environments where CCTV footage includes children. This website policy does not by itself authorise the collection or monitoring of children’s data, nor does an applicant’s checkbox replace the institution’s obligations to students, parents, staff, or visitors. The institution must determine and document its lawful basis, notices, access controls, retention, and any required agreements before deployment.</p>
-      <p>The DPDP Rules, 2025 include a limited child-data provision for an educational institution’s tracking or behavioural monitoring where it is for educational activities or the safety of children enrolled with that institution. This is a conditional exemption for the specified class and purpose; CampusGuard does not assume that the exemption automatically applies to the software vendor or every deployment. Obtain legal advice for the actual school / vendor arrangement.</p>
+      <p>Retra is designed around local video analysis in the Windows desktop application. The website sync described above is limited to operational summaries and incident metadata; the website does not request or display live camera streams, video files, images, or incident footage. Footage is intended to remain within the customer’s local environment, and the school decides how long it is kept: under Settings → Storage the app can remove incident clips and incident records automatically after a period the school chooses (the default is to keep them until the school deletes them, and the app asks for confirmation before it starts deleting).</p>
+      <p>Because Retra may be deployed in schools, the desktop application can be used in environments where CCTV footage includes children. This website policy does not by itself authorise the collection or monitoring of children’s data, nor does an applicant’s checkbox replace the institution’s obligations to students, parents, staff, or visitors. The institution must determine and document its lawful basis, notices, access controls, retention, and any required agreements before deployment.</p>
+      <p>The DPDP Rules, 2025 include a limited child-data provision for an educational institution’s tracking or behavioural monitoring where it is for educational activities or the safety of children enrolled with that institution. This is a conditional exemption for the specified class and purpose; Retra does not assume that the exemption automatically applies to the software vendor or every deployment. Obtain legal advice for the actual school / vendor arrangement.</p>
 
       <h2>5. Legal basis and consent</h2>
       <p>We ask you to review this policy and affirmatively agree before submitting an early-access application or pilot inquiry. We use the information for the specific purposes described above. Where processing relies on consent, you may withdraw it as easily as you gave it: for the desktop app, switch account sync off in Settings; for the website, email us and we will act on it promptly, normally within 30 days. Withdrawal does not make earlier processing unlawful and may mean we can no longer provide the related account or service.</p>
@@ -78,7 +78,7 @@ export default function PrivacyPolicy() {
         <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
         <li><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">WhatsApp Privacy Policy</a></li>
       </ul>
-      <p>The CampusGuard Supabase project is configured in the Asia Pacific (Mumbai) region, ap-south-1. These providers may still process information on infrastructure located outside India, depending on their service operations, support access, backups and the Vercel deployment region, which must be checked in the live account settings. We do not publish a claim that all website data is stored only in India.</p>
+      <p>The Retra Supabase project is configured in the Asia Pacific (Mumbai) region, ap-south-1. These providers may still process information on infrastructure located outside India, depending on their service operations, support access, backups and the Vercel deployment region, which must be checked in the live account settings. We do not publish a claim that all website data is stored only in India.</p>
       <p>We may disclose information to authorised personnel who need it to review applications, administer accounts, respond to inquiries, or provide support; to service providers acting on our instructions; or where disclosure is required by law. We do not make customer records publicly accessible.</p>
 
       <h2>7. Security</h2>
@@ -100,7 +100,7 @@ export default function PrivacyPolicy() {
         <li>Raise a grievance about how your data is handled.</li>
         <li>Nominate another person to exercise your rights in the circumstances permitted by law.</li>
       </ul>
-      <p>Email <a href="mailto:campusguard43@gmail.com?subject=CampusGuard%20privacy%20request">campusguard43@gmail.com</a> with the subject “CampusGuard privacy request”. Tell us what you want to do (access, correction, deletion, withdrawal, or grievance) and the email address associated with the request. Do not send your password or identity documents unless we specifically explain a secure and necessary verification process. We aim to reply to requests within 30 days, subject to identity verification, and we will always answer a grievance within 90 days at the latest.</p>
+      <p>Email <a href="mailto:campusguard43@gmail.com?subject=Retra%20privacy%20request">campusguard43@gmail.com</a> with the subject “Retra privacy request”. Tell us what you want to do (access, correction, deletion, withdrawal, or grievance) and the email address associated with the request. Do not send your password or identity documents unless we specifically explain a secure and necessary verification process. We aim to reply to requests within 30 days, subject to identity verification, and we will always answer a grievance within 90 days at the latest.</p>
       <p>If you are not satisfied with our response, you may use the complaint mechanism made available by the Data Protection Board of India once the relevant provisions and mechanism are operational.</p>
 
       <h2>10. Cookies and browser storage</h2>
@@ -111,10 +111,10 @@ export default function PrivacyPolicy() {
       <p>We may update this policy when the website, desktop sync, service providers, or applicable law changes. The “Last updated” date at the top identifies the latest published version. Material changes should be presented before collecting new data for a materially different purpose.</p>
 
       <h2>12. Contact</h2>
-      <p><b>CampusGuard privacy contact</b><br/>Email: <a href="mailto:campusguard43@gmail.com">campusguard43@gmail.com</a><br/>Website: <a href="/">campusguardweb.vercel.app</a></p>
+      <p><b>Retra privacy contact</b><br/>Email: <a href="mailto:campusguard43@gmail.com">campusguard43@gmail.com</a><br/>Website: <a href="/">campusguardweb.vercel.app</a></p>
       <p className="privacy-disclaimer">This policy is a product-specific privacy notice drafted from the current website implementation and publicly notified Indian DPDP materials. It is not a legal opinion or a substitute for review by an Indian privacy lawyer. Confirm the operator’s legal identity, provider regions, website retention schedule, school/customer contracts, and operational deletion process before treating it as final legal compliance documentation.</p>
-      <div className="privacy-bottom"><a className="button button-lime" href="/">Return to CampusGuard</a><a href="mailto:campusguard43@gmail.com?subject=CampusGuard%20privacy%20request">Make a privacy request ↗</a></div>
+      <div className="privacy-bottom"><a className="button button-lime" href="/">Return to Retra</a><a href="mailto:campusguard43@gmail.com?subject=Retra%20privacy%20request">Make a privacy request ↗</a></div>
     </article>
-    <footer className="privacy-footer">© {new Date().getFullYear()} CampusGuard · Privacy and data protection</footer>
+    <footer className="privacy-footer">© {new Date().getFullYear()} Retra · Privacy and data protection</footer>
   </main>
 }

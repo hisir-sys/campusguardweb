@@ -1151,7 +1151,7 @@ html { scroll-behavior: smooth; }
 }
 
 
-/* CampusGuard cinematic motion pass — restrained, layered, and accessible. */
+/* Retra cinematic motion pass — restrained, layered, and accessible. */
 @media (prefers-reduced-motion: no-preference) {
   .hero {
     background-image: radial-gradient(ellipse at 78% 28%, #8397b908 0%, transparent 42%);
@@ -1357,7 +1357,7 @@ html { scroll-behavior: smooth; }
   .pipeline-node:hover::after { animation: none; }
 }
 
-/* Minimal, read-only customer workspace — uses the existing CampusGuard palette. */
+/* Minimal, read-only customer workspace — uses the existing Retra palette. */
 .customer-workspace{background:#f2f2f3;color:#17181a;border-bottom:1px solid #dddee1;padding:62px 0 58px}
 .workspace-shell{max-width:1172px;margin:0 auto;padding:0 24px}
 .workspace-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:30px}
@@ -1851,7 +1851,7 @@ html { scroll-behavior: smooth; }
 @media(max-width:640px){.admin-page{padding:0 15px 45px}.admin-header{height:68px}.admin-label{display:none}.admin-content{margin-top:35px}.admin-stats{gap:8px;margin:24px 0 30px}.admin-stats article{padding:15px 12px}.admin-stats article strong{font-size:30px}.admin-title-row{align-items:flex-start}.admin-list-heading{flex-wrap:wrap}.admin-list-heading h2{width:100%;margin-bottom:4px}.admin-list-heading select{flex:1}.admin-application{padding:18px 16px}.admin-application dl{grid-template-columns:1fr 1fr}.admin-application dl div:last-child{grid-column:1/-1}.inquiry-modal form{grid-template-columns:1fr}.inquiry-modal form label,.inquiry-modal form .form-submit,.inquiry-modal form .form-note{grid-column:1/-1}}
 
 
-/* CampusGuard contact + visual consistency pass (2026-10) */
+/* Retra contact + visual consistency pass (2026-10) */
 :root {
   --cg-radius: 4px;
   --cg-space: clamp(24px, 4vw, 54px);
@@ -2164,7 +2164,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 
-/* Premium motion pass — preserve the established CampusGuard palette and keep
+/* Premium motion pass — preserve the established Retra palette and keep
    the public marketing experience distinct from the signed-in customer console. */
 
 /* PUBLIC EXPERIENCE: cinematic, restrained motion layered over existing colors. */
@@ -2780,7 +2780,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 
-/* CampusGuard UI polish pass — align motion with the actual React class names. */
+/* Retra UI polish pass — align motion with the actual React class names. */
 .cg-reveal {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
@@ -3063,7 +3063,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em}
   .privacy-callout { padding: 18px; }
 }
 
-/* CampusGuard identity and premium glass polish */
+/* Retra identity and premium glass polish */
 .brand-image{display:block;width:clamp(154px,15vw,188px);height:auto;max-height:38px;object-fit:contain}.brand{gap:0}
 .header-inner{gap:14px}.site-header{background:rgba(12,13,15,.72);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);border-bottom-color:#ffffff1a;box-shadow:0 8px 32px #00000012}
 .feature-card,.pricing-card,.admin-analytics-card,.workspace-panel,.customer-plan-featured{backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%)}
@@ -3077,7 +3077,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em}
 
 
 
-/* CampusGuard motion pass: richer, section-by-section interaction */
+/* Retra motion pass: richer, section-by-section interaction */
 @media (prefers-reduced-motion: no-preference) {
   .cg-reveal { will-change: opacity, transform; }
   .cg-reveal.cg-is-visible { will-change: auto; }

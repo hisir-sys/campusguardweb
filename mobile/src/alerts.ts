@@ -1,4 +1,4 @@
-// Copyright (c) 2026 CampusGuard. All rights reserved. Proprietary and confidential; see LICENSE.
+// Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import type { Incident } from './types';
 
 export const FRESH_MINUTES = 15;
@@ -35,7 +35,7 @@ export function notificationFor(incidents: Incident[]): { title: string; body: s
   if (!incidents.length) return null;
   const worst = worstOf(incidents);
   const detail = `${LEVEL[worst.severity] ?? worst.severity} · ${worst.camera_name} · ${Math.round(worst.confidence * 100)}% sure`;
-  if (incidents.length === 1) return { title: HEADLINE[worst.severity] ?? 'CampusGuard alert', body: detail };
+  if (incidents.length === 1) return { title: HEADLINE[worst.severity] ?? 'Retra alert', body: detail };
   return { title: `${incidents.length} new alerts`, body: `Most serious: ${detail}` };
 }
 
