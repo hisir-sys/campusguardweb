@@ -1,12 +1,8 @@
 // Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
-import StoryScroll from './StoryScroll'
 import PrivacyPolicy from './PrivacyPolicy'
-import { initScrollMotion } from './motion'
-import { initExperience } from './experience'
-import HeroField from './HeroField'
-import ContactFlow from './ContactFlow'
+import Landing from './landing/Landing'
 import { FlowProgress, PasswordField, PasswordMeter } from './flow-ui'
 
 const supabase = createClient(
@@ -16,17 +12,11 @@ const supabase = createClient(
 )
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Activity, BellRing, Check, ChevronDown,
-  Eye, Fingerprint, HardDrive, Layers, LockKeyhole, Menu,
-  Monitor, ScanEye, ShieldCheck, Sparkles, X,
+  LockKeyhole, Menu,
+  Monitor, ScanEye, ShieldCheck, X,
 } from 'lucide-react'
 
-type ModalName = 'access' | 'product' | 'login' | 'pricing' | 'inquiry' | null
-
-const features = [
-  { number: '01', icon: ScanEye, title: 'Context before noise', text: 'AI-assisted detection helps bring potentially important moments to the attention of the people responsible for reviewing them.' },
-  { number: '02', icon: BellRing, title: 'Alerts with a next step', text: 'A clear incident workflow helps staff inspect an alert, review the available footage and record what happened next.' },
-  { number: '03', icon: Fingerprint, title: 'Local-first by design', text: 'Video analysis is designed around the Windows desktop application. Website sync, where enabled, should be limited to explicitly selected data.' },
-]
+type ModalName = 'access' | 'login' | null
 
 function Brand({ light = false }: { light?: boolean }) {
   return <a className="brand" href="#top" aria-label="Retra home"><img className="brand-image" src={light ? "/campusguard-logo.svg" : "/campusguard-logo-white.svg"} alt="Retra" /></a>
@@ -351,17 +341,6 @@ function LoginModal({ close, onApply, onApproved }: { close: () => void; onApply
 }
 
 
-
-function InquiryModal({ close, initialTopic }: { close: () => void; initialTopic: string }) {
-  return <div className="modal-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) close() }}>
-    <section className="access-modal inquiry-modal" role="dialog" aria-modal="true" aria-label="Contact Retra">
-      <button className="modal-close" onClick={close} aria-label="Close inquiry"><X size={18}/></button>
-      <span className="eyebrow">PILOTS &amp; DEPLOYMENT</span>
-      <p className="modal-intro">Three quick questions and the team will reply directly. No pricing or availability is promised by this request.</p>
-      <ContactFlow initialTopic={initialTopic} />
-    </section>
-  </div>
-}
 
 function AdminPanel() {
   const [email, setEmail] = useState('')
@@ -944,68 +923,6 @@ function App() {
     window.addEventListener('keydown', handleKeyDown)
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', handleKeyDown) }
   }, [modal])
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section, main > footer'))
-      .filter(section => !section.classList.contains('public-hero'))
-    if (!sections.length) return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const observed: HTMLElement[] = []
-    sections.forEach(section => {
-      section.classList.add('cg-motion-section')
-      if (!section.querySelector(':scope > .cg-ambient-layer')) {
-        const layer = document.createElement('div')
-        layer.className = 'cg-ambient-layer'
-        layer.setAttribute('aria-hidden', 'true')
-        section.prepend(layer)
-      }
-      const targets = Array.from(section.querySelectorAll<HTMLElement>(
-        '.section-heading, .public-editorial-heading, .public-workflow-heading, .public-value-copy, .feature-card, .public-challenge-card, .public-workflow-step, .public-value-art, .neural-heading, .neural-visual, .dark-band-inner > *, .strip-inner > *, .how-steps > article, .faq-intro, .faq-item, .download-copy, .download-visual, .final-cta-inner > *, .story-head, .story-step, .story-stage, .customer-resource-section .section-shell > *, .customer-pilot-grid > article'
-      ))
-      targets.forEach((target, index) => {
-        target.classList.add('cg-reveal')
-        target.style.setProperty('--cg-reveal-delay', `${Math.min(index % 5, 4) * 85}ms`)
-        observed.push(target)
-      })
-      if (reduceMotion) {
-        section.classList.add('cg-motion-inview')
-        targets.forEach(target => target.classList.add('cg-is-visible'))
-      }
-    })
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      observed.forEach(target => target.classList.add('cg-is-visible'))
-      return () => sections.forEach(section => {
-        section.classList.remove('cg-motion-section', 'cg-motion-inview')
-        section.querySelectorAll('.cg-ambient-layer').forEach(layer => layer.remove())
-      })
-    }
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const target = entry.target as HTMLElement
-        if (entry.isIntersecting) {
-          target.classList.add('cg-is-visible')
-          target.closest<HTMLElement>('.cg-motion-section')?.classList.add('cg-motion-inview')
-          revealObserver.unobserve(target)
-        }
-      })
-    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' })
-    observed.forEach(target => revealObserver.observe(target))
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => entry.target.classList.toggle('cg-motion-inview', entry.isIntersecting))
-    }, { threshold: 0.02 })
-    sections.forEach(section => sectionObserver.observe(section))
-    return () => {
-      revealObserver.disconnect()
-      sectionObserver.disconnect()
-      sections.forEach(section => {
-        section.classList.remove('cg-motion-section', 'cg-motion-inview')
-        section.querySelectorAll('.cg-ambient-layer').forEach(layer => layer.remove())
-        section.querySelectorAll('.cg-reveal').forEach(target => {
-          target.classList.remove('cg-reveal', 'cg-is-visible')
-          ;(target as HTMLElement).style.removeProperty('--cg-reveal-delay')
-        })
-      })
-    }
-  }, [])
   const [menuOpen, setMenuOpen] = useState(false)
   const signOut = async () => { await supabase.auth.signOut(); setIsAuthenticated(false); setModal(null); window.scrollTo({ top: 0, behavior: 'auto' }) }
   useEffect(() => {
@@ -1024,14 +941,7 @@ function App() {
     void restoreSession()
     return () => { cancelled = true }
   }, [])
-  useLayoutEffect(() => {
-    const stopMotion = initScrollMotion()
-    const stopExperience = initExperience()
-    return () => { stopExperience(); stopMotion() }
-  }, [isAuthenticated])
-  const openAccess = () => { setModal('access'); setMenuOpen(false) }
-  const [inquiryTopic, setInquiryTopic] = useState('Request pilot details')
-  const openInquiry = (topic: string) => { setInquiryTopic(topic); setModal('inquiry'); setMenuOpen(false) }
+  const openAccess = () => setModal('access')
   const navigateToSection = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault()
     setMenuOpen(false)
@@ -1046,222 +956,29 @@ function App() {
   if (window.location.pathname.replace(/\/+$/, '') === '/privacy') return <PrivacyPolicy />
   if (window.location.pathname.replace(/\/+$/, '') === '/admin') return <AdminPanel />
   if (window.location.pathname.replace(/\/+$/, '') === '/reset-password') return <PasswordResetPage />
+  if (!isAuthenticated) return <>
+    <Landing onLogin={() => setModal('login')} onApply={openAccess} />
+    {modal && <div className="rt-modals">
+      {modal === 'access' && <AccessModal close={() => setModal(null)} onLogin={() => setModal('login')} />}
+      {modal === 'login' && <LoginModal close={() => setModal(null)} onApply={() => setModal('access')} onApproved={() => { setIsAuthenticated(true); setModal(null); window.scrollTo({ top: 0, behavior: 'auto' }) }} />}
+    </div>}
+  </>
   return <main id="top" data-site-theme="dark">
     <div className="reading-progress" aria-hidden="true"><span style={{ width: `${scrollProgress}%` }} /></div>
     <header className="site-header">
       <div className="header-inner"><Brand />
         <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">
-          {isAuthenticated ? <><a href="#customer-how-it-works" onClick={event => navigateToSection(event, 'customer-how-it-works')}>How it works</a><a href="#customer-ai-pipeline" onClick={event => navigateToSection(event, 'customer-ai-pipeline')}>AI pipeline</a><a href="#customer-downloads" onClick={event => navigateToSection(event, 'customer-downloads')}>Desktop app</a><a href="#customer-pricing" onClick={event => navigateToSection(event, 'customer-pricing')}>Plans &amp; pilots</a></> : <><a href="#pipeline" onClick={event => navigateToSection(event, 'pipeline')}>AI pipeline</a><a href="#principles" onClick={event => navigateToSection(event, 'principles')}>Our approach</a><a href="#platform" onClick={event => navigateToSection(event, 'platform')}>Platform</a><a href="#faqs" onClick={event => navigateToSection(event, 'faqs')}>FAQs</a><a href="#pricing" onClick={event => { event.preventDefault(); setModal('pricing'); setMenuOpen(false) }}>Pricing &amp; pilots</a></>}
-          {isAuthenticated ? <button className="button button-lime nav-cta" onClick={() => { void signOut(); setMenuOpen(false) }}>Log out <ArrowUpRight size={15} /></button> : <><button className="nav-login" onClick={() => { setModal('login'); setMenuOpen(false) }}>Log in <ArrowUpRight size={14} /></button><button className="button button-lime nav-cta" onClick={openAccess}>Apply for access <ArrowUpRight size={15} /></button></>}
+          <a href="#customer-how-it-works" onClick={event => navigateToSection(event, 'customer-how-it-works')}>How it works</a><a href="#customer-ai-pipeline" onClick={event => navigateToSection(event, 'customer-ai-pipeline')}>AI pipeline</a><a href="#customer-downloads" onClick={event => navigateToSection(event, 'customer-downloads')}>Desktop app</a><a href="#customer-pricing" onClick={event => navigateToSection(event, 'customer-pricing')}>Plans &amp; pilots</a>
+          <button className="button button-lime nav-cta" onClick={() => { void signOut(); setMenuOpen(false) }}>Log out <ArrowUpRight size={15} /></button>
         </nav>
 <button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X /> : <Menu />}</button>
       </div>
     </header>
 
-    {isAuthenticated && <><CustomerWorkspace /><CustomerResources /></>}
-    {!isAuthenticated && <div className="public-site-content">
-
-    <section className="public-hero" id="overview" data-theme="dark">
-      <HeroField />
-      <div className="section-shell public-hero-inner">
-        <div className="public-hero-copy"><span className="eyebrow"><span className="eyebrow-line" /> Campus safety, with more context</span><h1>See the signal.<br /><em>Support the people</em></h1><p>Retra is a desktop-first, AI-assisted safety workflow designed to help campus teams notice potential incidents, review context and make informed decisions.</p><div className="hero-actions"><button className="button button-lime" onClick={openAccess}>Apply for a pilot <ArrowUpRight size={15} /></button><a className="text-link" href="#pipeline" onClick={event => navigateToSection(event, 'pipeline')}>Explore the AI pipeline <ArrowRight size={15} /></a></div><p className="public-hero-note"><LockKeyhole size={13} /> Human-led review. The AI signal is not a conclusion.</p></div>
-        <div className="public-hero-art" data-scroll="parallax" data-depth="-46" aria-label="Interactive 3D-style illustration of the Retra desktop monitoring workflow" onMouseMove={event => { const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--tilt-x', ((event.clientY - rect.top) / rect.height - .5).toFixed(3)); event.currentTarget.style.setProperty('--tilt-y', ((event.clientX - rect.left) / rect.width - .5).toFixed(3)) }} onMouseLeave={event => { event.currentTarget.style.setProperty('--tilt-x', '0'); event.currentTarget.style.setProperty('--tilt-y', '0') }}><div className="hero-orbit hero-orbit-one"></div><div className="hero-orbit hero-orbit-two"></div><div className="hero-console"><div className="hero-console-top"><span><i></i> CAMPUSGUARD / DESKTOP</span><small>LOCAL WORKFLOW</small></div><div className="hero-console-screen"><div className="hero-console-grid"></div><div className="hc-sweep"></div><div className="hc-scene" aria-hidden="true"><span className="hc-fig hc-a"></span><span className="hc-fig hc-b"></span><span className="hc-box"><b>POSSIBLE EVENT</b></span></div><div className="hero-scan-ring"><ScanEye size={20}/></div><span className="hero-console-tag">AI-ASSISTED SIGNAL</span><div className="hero-console-bars"><i></i><i></i><i></i><i></i><i></i></div></div><div className="hero-console-bottom"><span>01 / CAPTURE</span><span>02 / REVIEW</span><span>03 / RESPOND</span></div></div><span className="hero-float-tag">HUMAN REVIEW REQUIRED</span></div>
-      </div>
-      <div className="principle-strip"><div className="strip-marquee"><div className="strip-track">{[0, 1].map(copy => <div className="strip-group" key={copy} aria-hidden={copy === 1 ? true : undefined}><span className="strip-label">A DIFFERENT KIND OF MONITORING</span><span><ShieldCheck size={17} /> Human-led decisions</span><span><Monitor size={17} /> Desktop-first workflow</span><span><LockKeyhole size={17} /> Privacy-aware by design</span><span><Eye size={17} /> Works with the cameras you already have</span><span><Layers size={17} /> Two alert levels, so staff are not flooded</span><span><HardDrive size={17} /> Footage stays on your own PC</span></div>)}</div></div></div>
-    </section>
-
-    <section className="section platform-section" id="platform" data-theme="light"><div className="section-shell">
-      <div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> The platform</span><h2>From camera feeds to<br /><em>clearer decisions</em></h2></div><p>Security teams already have a lot to watch. Retra is being built to help make the important moments easier to find, review and document.</p></div>
-      <div className="feature-grid">{features.map(({ number, icon: Icon, title, text }) => <article className="feature-card" key={number}><div className="feature-top"><span>{number}</span><Icon size={21} strokeWidth={1.5} /></div><h3>{title}</h3><p>{text}</p><span className="feature-arrow"><ArrowUpRight size={17} /></span></article>)}</div>
-      <div className="platform-note"><Sparkles size={17} /><p><b>Built around a desktop application.</b> Retra’s Windows app remains the primary place for camera capture and local analysis. A future web workspace may support account and incident-review experiences once secure authentication and data services are connected.</p></div>
-    </div></section>
-
-    <StoryScroll />
-
-    <section className="public-problem-section" id="challenges" data-theme="light">
-      <div className="section-shell">
-        <div className="public-editorial-heading">
-          <span className="eyebrow"><span className="eyebrow-line" /> The challenge</span>
-          <h2>When every screen matters,<br /><em>context matters more</em></h2>
-          <p>Campus teams can have cameras, staff and established procedures—and still face the difficult work of noticing a moment, finding the relevant context and deciding what deserves attention.</p>
-        </div>
-        <div className="public-challenge-grid">
-          <article className="public-challenge-card"><div className="public-card-icon"><ScanEye size={22}/></div><span className="public-card-index">01 / ATTENTION</span><h3>Too much to watch.</h3><p>Reviewing many camera views at once can place a heavy demand on staff attention. A supporting signal can help direct a closer look at a potential event.</p><div className="public-mini-timeline"><i/><i/><i/><i/><i/><b/></div></article>
-          <article className="public-challenge-card"><div className="public-card-icon"><Activity size={22}/></div><span className="public-card-index">02 / CONTEXT</span><h3>A signal is only a start.</h3><p>A model output is not the full story. People need context, the ability to review what happened and room to apply campus policy before acting.</p><div className="public-context-graphic"><span>VIDEO SEQUENCE</span><i/><i/><i/><span className="public-context-highlight">REVIEW</span></div></article>
-          <article className="public-challenge-card"><div className="public-card-icon"><ShieldCheck size={22}/></div><span className="public-card-index">03 / FOLLOW-THROUGH</span><h3>Make the next step clearer.</h3><p>When a potential event is flagged, a consistent workflow can help staff review it, record relevant details and follow their existing procedures.</p><div className="public-checklist-graphic"><span><i/> Review context</span><span><i/> Record the event</span><span><i/> Decide next steps</span></div></article>
-        </div>
-        <p className="public-section-footnote"><LockKeyhole size={14}/> Retra is designed as decision support—not autonomous enforcement, a guarantee of prevention, or a replacement for trained staff.</p>
-      </div>
-    </section>
-
-    <section className="public-workflow-section" id="workflow" data-theme="dark">
-      <div className="section-shell">
-        <div className="public-workflow-heading">
-          <div><span className="eyebrow"><span className="eyebrow-line" /> A workflow built around people</span><h2>From a possible signal<br />to a <em>considered response</em></h2></div>
-          <p>The goal is not to automate judgement. It is to make a potential moment easier to surface, examine and handle through a human-led process.</p>
-        </div>
-        <div className="public-animated-workflow" data-scroll="progress">
-          <div className="public-workflow-track" aria-hidden="true"><span/><span/><span/><span/></div>
-          <article className="public-workflow-step"><div className="public-step-visual public-step-capture"><div className="public-frame-grid"/><div className="public-frame-person"/><span className="public-frame-tag">CAMERA INPUT</span></div><span className="public-step-number">01 / CAPTURE</span><h3>Use the cameras you have.</h3><p>Start from compatible camera feeds configured in the Retra Windows application.</p>
-          <details className="public-workflow-detail"><summary>Explore this stage <ChevronDown size={14}/></summary><p>Confirm the camera is configured in the desktop app and that its location is clearly named for the team.</p></details></article>
-          <article className="public-workflow-step"><div className="public-step-visual public-step-analysis"><div className="public-analysis-ring"><ScanEye size={32}/></div><span className="public-analysis-dot dot-one"/><span className="public-analysis-dot dot-two"/><span className="public-analysis-dot dot-three"/><span className="public-frame-tag">LOCAL ANALYSIS</span></div><span className="public-step-number">02 / ANALYSE</span><h3>Surface a potential event.</h3><p>The installed model evaluates video sequences and may flag a moment for staff to examine.</p>
-          <details className="public-workflow-detail"><summary>Explore this stage <ChevronDown size={14}/></summary><p>Model output can be wrong or incomplete. Treat a signal as a request for attention, never as a final finding.</p></details></article>
-          <article className="public-workflow-step"><div className="public-step-visual public-step-review"><div className="public-review-line"/><div className="public-review-line short"/><div className="public-review-badge"><ShieldCheck size={16}/> HUMAN REVIEW</div><span className="public-frame-tag">CONTEXT FIRST</span></div><span className="public-step-number">03 / REVIEW</span><h3>People make the call.</h3><p>Staff review available context, check the alert and decide what response fits their procedures.</p>
-          <details className="public-workflow-detail"><summary>Explore this stage <ChevronDown size={14}/></summary><p>Check timing, location and available context. Follow school safeguarding policies and escalate concerns through the appropriate people.</p></details></article>
-          <article className="public-workflow-step"><div className="public-step-visual public-step-record"><div className="public-record-row"><i/> Event noted <b>01</b></div><div className="public-record-row"><i/> Context reviewed <b>02</b></div><div className="public-record-row"><i/> Next step decided <b>03</b></div><span className="public-frame-tag">DOCUMENT & RESPOND</span></div><span className="public-step-number">04 / FOLLOW THROUGH</span><h3>Keep the process clear.</h3><p>Use the desktop workflow to review and document events, with staff retaining responsibility for action.</p>
-          <details className="public-workflow-detail"><summary>Explore this stage <ChevronDown size={14}/></summary><p>Record decisions consistently and restrict sensitive information to authorised staff according to campus policy.</p></details></article>
-        </div>
-      </div>
-    </section>
-
-    <section className="public-value-section" id="designed-for" data-theme="light">
-      <div className="section-shell public-value-layout">
-        <div className="public-value-copy"><span className="eyebrow"><span className="eyebrow-line" /> Designed for real-world teams</span><h2>Useful technology.<br /><em>Clear boundaries</em></h2><p>Retra is being developed for schools and educational environments that want an additional way to surface potential safety events while keeping people responsible for interpretation and response.</p><ul className="public-value-list"><li><ShieldCheck size={17}/><span><b>Human review stays central</b><small>AI output is a prompt to review, not proof that something happened.</small></span></li><li><LockKeyhole size={17}/><span><b>Desktop-first by design</b><small>Camera configuration and the core workflow remain in the Windows application.</small></span></li><li><Activity size={17}/><span><b>A more structured process</b><small>Bring detection signals, review and incident documentation into a consistent workflow.</small></span></li></ul><button className="button button-lime" onClick={openAccess}>Explore a campus pilot <ArrowUpRight size={15}/></button></div>
-        <div className="public-value-art" data-scroll="parallax" data-depth="-34" aria-label="Illustration of a potential alert being reviewed by a staff member"><div className="public-value-orbit orbit-a"/><div className="public-value-orbit orbit-b"/><div className="public-value-panel"><div className="public-value-panel-top"><span><i/> CAMPUSGUARD / REVIEW</span><span>CONCEPTUAL UI</span></div><div className="public-value-preview"><div className="public-value-scan"/><div className="public-value-person person-a"/><div className="public-value-person person-b"/><div className="public-value-box"/><span>REVIEW MOMENT</span></div><div className="public-value-alert"><span className="public-value-alert-icon"><Activity size={16}/></span><span><b>Potential event flagged</b><small>Staff review required</small></span><span className="public-value-status">TO REVIEW</span></div><div className="public-value-footer"><span><LockKeyhole size={12}/> Illustrative interface</span><span>NOT LIVE FOOTAGE</span></div></div><div className="public-value-float"><ShieldCheck size={17}/><span><b>Human-led</b><small>Decision workflow</small></span></div></div>
-      </div>
-    </section>
-
-    <section className="neural-section" id="pipeline" data-theme="dark">
-      <div className="section-shell neural-shell">
-        <div className="neural-heading">
-          <span className="eyebrow"><span className="eyebrow-line" /> Inside the pipeline</span>
-          <h2>From raw frames<br />to <em>useful signals</em></h2>
-          <p>A conceptual view of how the desktop workflow can turn video into a reviewable event. The diagram is illustrative, not a live model telemetry feed.</p>
-        </div>
-        <div className="neural-visual" aria-label="Illustrative animated neural network connecting video input, temporal analysis, event signal and human review">
-          <div className="neural-visual-top"><span><i className="neural-live-dot" /> CONCEPTUAL AI PIPELINE</span><span>CG / MODEL FLOW 01</span></div>
-          <svg className="neural-network" viewBox="0 0 900 300" role="img" aria-label="Animated connected network nodes">
-            <defs><radialGradient id="nodeGlow"><stop offset="0%" stopColor="#d6ff78" stopOpacity=".95" /><stop offset="100%" stopColor="#c8ff52" stopOpacity=".12" /></radialGradient></defs>
-            <g className="network-links" data-scroll="draw-group">
-              <path d="M70 150 L205 65 L340 115 L470 45 L610 100 L755 65 L835 150" />
-              <path d="M70 150 L205 145 L340 115 L470 150 L610 100 L755 150 L835 150" />
-              <path d="M70 150 L205 235 L340 195 L470 250 L610 200 L755 235 L835 150" />
-              <path d="M205 65 L205 145 L205 235 M340 115 L340 195 M470 45 L470 150 L470 250 M610 100 L610 200 M755 65 L755 150 L755 235" />
-              <path className="network-pulse" d="M70 150 L205 65 L340 115 L470 150 L610 100 L755 150 L835 150" />
-              <path className="network-pulse pulse-delay" d="M70 150 L205 235 L340 195 L470 250 L610 200 L755 235 L835 150" />
-            </g>
-            <g className="network-nodes">
-              <circle cx="70" cy="150" r="14" /><circle cx="205" cy="65" r="9" /><circle cx="205" cy="145" r="12" /><circle cx="205" cy="235" r="9" />
-              <circle cx="340" cy="115" r="13" /><circle cx="340" cy="195" r="10" /><circle cx="470" cy="45" r="8" /><circle cx="470" cy="150" r="16" /><circle cx="470" cy="250" r="8" />
-              <circle cx="610" cy="100" r="12" /><circle cx="610" cy="200" r="10" /><circle cx="755" cy="65" r="9" /><circle cx="755" cy="150" r="13" /><circle cx="755" cy="235" r="9" /><circle cx="835" cy="150" r="14" />
-            </g>
-          </svg>
-          <div className="neural-stage-labels"><span>01 / FRAME INPUT</span><span>02 / TEMPORAL ANALYSIS</span><span>03 / EVENT SIGNAL</span><span>04 / HUMAN REVIEW</span></div>
-          <div className="pipeline-flow">
-            <article className="pipeline-node"><span className="pipeline-icon">01</span><b>Capture</b><small>Camera frames</small></article>
-            <span className="pipeline-connector"><i /></span>
-            <article className="pipeline-node"><span className="pipeline-icon">02</span><b>Analyse</b><small>Local AI model</small></article>
-            <span className="pipeline-connector"><i /></span>
-            <article className="pipeline-node"><span className="pipeline-icon">03</span><b>Flag</b><small>Possible event</small></article>
-            <span className="pipeline-connector"><i /></span>
-            <article className="pipeline-node pipeline-human"><span className="pipeline-icon"><ShieldCheck size={17} /></span><b>Review</b><small>Staff decision</small></article>
-          </div>
-          <p className="neural-footnote"><Activity size={13} /> Illustrative flow only · Alerts support review and are not proof of an event.</p>
-
-          <div className="pipeline-detail-heading"><p>Each stage has a defined role. A detected signal is a prompt for review, not an automatic conclusion.</p></div>
-          <div className="kinetic-flow" aria-label="Detailed conceptual flowchart from camera input to human-reviewed alert">
-            <article className="kinetic-step"><span className="kinetic-step-number">01</span><div className="kinetic-step-icon"><Monitor size={19} /></div><b>Camera input</b><p>Compatible camera feed enters the Windows desktop app.</p><small>INPUT / VIDEO</small></article>
-            <span className="kinetic-arrow"><ArrowRight size={17} /></span>
-            <article className="kinetic-step"><span className="kinetic-step-number">02</span><div className="kinetic-step-icon"><ScanEye size={19} /></div><b>Frame preparation</b><p>Frames are sampled and prepared for model analysis.</p><small>PREPROCESSING</small></article>
-            <span className="kinetic-arrow"><ArrowRight size={17} /></span>
-            <article className="kinetic-step"><span className="kinetic-step-number">03</span><div className="kinetic-step-icon"><Activity size={19} /></div><b>Temporal analysis</b><p>The model evaluates motion patterns across a sequence.</p><small>MODEL INFERENCE</small></article>
-            <span className="kinetic-arrow"><ArrowRight size={17} /></span>
-            <article className="kinetic-step"><span className="kinetic-step-number">04</span><div className="kinetic-step-icon"><BellRing size={19} /></div><b>Alert signal</b><p>A potential event is classified and surfaced for attention.</p><small>EVENT CANDIDATE</small></article>
-            <span className="kinetic-arrow"><ArrowRight size={17} /></span>
-            <article className="kinetic-step kinetic-step-human"><span className="kinetic-step-number">05</span><div className="kinetic-step-icon"><ShieldCheck size={19} /></div><b>Human review</b><p>Staff assess context and decide the appropriate response.</p><small>HUMAN DECISION</small></article>
-          </div>
-          <p className="kinetic-disclaimer"><LockKeyhole size={13} /> Conceptual architecture only. Actual stages depend on the installed model and configuration; AI alerts can be wrong and require human assessment.</p>
-
-        </div>
-      </div>
-    </section>
-
-    <section className="dark-band" id="principles" data-theme="light"><div className="section-shell dark-band-inner"><div><span className="eyebrow"><span className="eyebrow-line" /> A more thoughtful approach</span><h2>Technology should<br />support <em>people</em></h2></div><p>Retra is designed as an aid to awareness and review—not a substitute for trained staff, established safety procedures or human judgement.</p><div className="dark-band-mark" data-scroll="spin"><ShieldCheck size={35} strokeWidth={1} /></div></div></section>
-
-    <section className="how-it-works-section" id="how-it-works" data-theme="dark">
-      <div className="section-shell"><div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> A clearer workflow</span><h2>From connection<br />to <em>considered action</em></h2></div><p>Retra is designed to support a team’s existing safety process, not replace it.</p></div>
-        <div className="how-steps" data-scroll="progress"><article><span>01</span><h3>Connect</h3><p>Set up compatible cameras in the Windows desktop application.</p></article><article><span>02</span><h3>Understand</h3><p>Local AI analysis can surface a potential event for attention.</p></article><article><span>03</span><h3>Review</h3><p>Trained staff check the context and decide what to do next.</p></article></div>
-      </div>
-    </section>
-
-    <section className="faq-section" id="faqs" data-theme="light">
-      <div className="section-shell faq-shell">
-        <div className="faq-intro"><span className="eyebrow"><span className="eyebrow-line" /> Common questions</span><h2>Good questions.<br /><em>Clear answers</em></h2><p>A quick guide to what Retra is designed to do—and what it is not.</p></div>
-        <div className="faq-list">
-          <details className="faq-item"><summary>Does the website show live camera footage?<span>+</span></summary><p>No. The website is intended for a limited, read-only overview of camera status and text notifications. Live streams and footage remain in the Windows desktop application.</p></details>
-          <details className="faq-item"><summary>Can I add or configure cameras in the browser?<span>+</span></summary><p>No. Camera setup and configuration are handled in the desktop application. The web view is intended to show registered camera names, locations and active/offline status when secure sync is available.</p></details>
-          <details className="faq-item"><summary>What information can web alerts contain?<span>+</span></summary><p>The intended notification view can show an alert level, timestamp, camera name or location and a short text summary. It will not include incident playback or a view-footage control.</p></details>
-          <details className="faq-item"><summary>Does an AI alert prove that an incident occurred?<span>+</span></summary><p>No. AI can make mistakes. Alerts are prompts for trained staff to assess the context and follow their institution’s established procedures.</p></details>
-          <details className="faq-item"><summary>Where does the main analysis happen?<span>+</span></summary><p>Retra is desktop-first. The Windows application is the primary environment for camera capture and AI-assisted analysis. Any web synchronisation should be limited to explicitly selected data.</p></details>
-          <details className="faq-item"><summary>Is the customer workspace fully connected today?<span>+</span></summary><p>The workspace interface is being prepared, but real camera inventory and notification sync must be connected before the website can display live customer data.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section className="download-section" id="download" data-theme="dark">
-      <div className="download-grid" aria-hidden="true"></div>
-      <div className="section-shell download-inner">
-        <div className="download-copy">
-          <span className="eyebrow"><span className="eyebrow-line" /> The desktop application</span>
-          <h2>Keep the full workflow<br /><em>where it belongs</em></h2>
-          <p>Camera setup, live monitoring and incident footage stay in Retra for Windows. The website remains a lightweight companion for account access and, once connected, read-only status and alerts.</p>
-          <div className="app-facts">
-            <div className="app-fact"><b><span data-count="0">0</span></b><span>new cameras needed. It reads the CCTV you already have.</span></div>
-            <div className="app-fact"><b><span data-count="2">2</span></b><span>alert tiers, so a possible event is never treated like an emergency.</span></div>
-            <div className="app-fact"><b><span data-count="4">4</span></b><span>stages from watching to a reviewed record.</span></div>
-            <div className="app-fact"><b>You</b><span>make the final call. The app only points to the moment.</span></div>
-          </div>
-          <div className="app-chips" aria-label="What the Windows app includes"><span>Live camera grid</span><span>Tiered alerts</span><span>Incident timeline</span><span>Saved clips</span><span>Floor map</span><span>Light and dark themes</span></div>
-          <div className="download-actions"><button className="button button-lime" onClick={openAccess}>Apply for early access <ArrowUpRight size={15} /></button><a className="download-secondary" href="#faqs" onClick={event => navigateToSection(event, 'faqs')}>How approval works <ArrowRight size={14} /></a></div>
-          <small className="download-note"><LockKeyhole size={12} /> The Windows installer is shared through a private, time-limited link once your application is approved.</small>
-        </div>
-        <div className="download-visual" aria-hidden="true">
-          <div className="download-orbit download-orbit-a" data-scroll="spin"></div><div className="download-orbit download-orbit-b" data-scroll="spin"></div>
-          <div className="app-mock" data-scroll="tilt">
-            <div className="app-mock-bar"><i /><i /><i /><span>Retra · Dashboard</span><em><u /> 3 online</em></div>
-            <div className="app-mock-body">
-              <div className="app-mock-rail"><i className="on" /><i /><i /><i /></div>
-              <div className="app-mock-main">
-                <div className="app-mock-cams">
-                  <div className="app-mock-cam"><span>CAM 01 · Entrance</span><b className="fig a" /><b className="fig b" /></div>
-                  <div className="app-mock-cam alert"><span>CAM 02 · Corridor B</span><b className="fig a" /><b className="fig b" /><b className="app-mock-box" /></div>
-                  <div className="app-mock-cam"><span>CAM 03 · Courtyard</span><b className="fig a" /></div>
-                  <div className="app-mock-cam off"><span>CAM 04 · Gate</span><small>No signal</small></div>
-                </div>
-                <div className="app-mock-chart"><span>Signals this week</span>
-                  <svg viewBox="0 0 300 70" preserveAspectRatio="none"><path className="area" d="M0 62 L30 52 L60 56 L90 38 L120 44 L150 24 L180 34 L210 18 L240 30 L270 12 L300 20 L300 70 L0 70Z" /><path className="line" data-scroll="draw" d="M0 62 L30 52 L60 56 L90 38 L120 44 L150 24 L180 34 L210 18 L240 30 L270 12 L300 20" /></svg>
-                </div>
-              </div>
-            </div>
-            <div className="app-mock-toast"><i /><span><b>Possible fight</b><small>Corridor B · for review</small></span><em>Review</em></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="final-cta-section contact-section" id="final-cta" data-theme="light" aria-labelledby="contact-title">
-      <div className="section-shell contact-inner">
-        <div className="contact-copy">
-          <span className="eyebrow"><span className="eyebrow-line" /> Early access programme</span>
-          <h2 id="contact-title">Ready to explore Retra<br /><em>for your campus?</em></h2>
-          <p>Answer three quick questions and the team will reply directly about scope, pricing and a demo. There is no online checkout.</p>
-          <ul className="contact-points"><li>Three questions, under a minute</li><li>A reply from a person, usually within a day</li><li>No payment or card details on this site</li></ul>
-          <div className="contact-direct"><span>Prefer to talk now?</span><a href="https://wa.me/917003276998?text=Hello%20Retra%2C%20I%27d%20like%20to%20learn%20more%20about%20the%20platform." target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight size={13} /></a><a href="mailto:campusguard43@gmail.com?subject=Retra%20product%20enquiry">Email <ArrowUpRight size={13} /></a></div>
-        </div>
-        <div className="contact-card"><ContactFlow /></div>
-      </div>
-    </section>
-
-    <footer className="site-footer"><div className="footer-top"><Brand /><p>More context. Better review.<br />People at the centre.</p><div className="footer-links"><a href="#platform">Platform</a><a href="#principles">Our approach</a><a href="#faqs">FAQs</a><a href="#download">Download</a><a href="/privacy">Privacy Policy</a><a href="mailto:campusguard43@gmail.com?subject=Retra%20pricing%20enquiry">Email about plans ↗</a><a href="https://wa.me/917003276998?text=Hello%20Retra%2C%20I%27d%20like%20to%20discuss%20plans." target="_blank" rel="noopener noreferrer">WhatsApp about plans ↗</a><button onClick={openAccess}>Apply for access</button></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Retra. All rights reserved.</span><span>AI-assisted, human-led, privacy-aware</span><a href="#top">Back to top ↑</a></div></footer>
-
-    {modal === 'inquiry' && <InquiryModal close={() => setModal(null)} initialTopic={inquiryTopic} />}
+    <CustomerWorkspace />
+    <CustomerResources />
     {modal === 'access' && <AccessModal close={() => setModal(null)} onLogin={() => setModal('login')} />}
-    {modal === 'pricing' && <div className="modal-backdrop pricing-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setModal(null) }}><section className="pricing-modal" role="dialog" aria-modal="true" aria-labelledby="pricing-modal-title"><button className="modal-close pricing-modal-close" onClick={() => setModal(null)} aria-label="Close pricing"><X size={18} /></button><div className="pricing-modal-content"><div className="section-heading pricing-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> PRICING &amp; PILOTS</span><h2 id="pricing-modal-title">A plan that fits<br /><em>your campus</em></h2></div><p>Explore the indicative monthly ranges, compare the included support and contact the Retra team directly about the plan that fits your campus.</p></div><div className="pricing-grid"><article className="pricing-card"><span className="pricing-kicker">01 / STARTER</span><h3>Starter</h3><p className="pricing-summary">A focused pilot for smaller campus teams.</p><div className="pricing-price">₹2,500–8,000<span>/month</span></div><ul><li><Check size={15} /> 4–10 cameras</li><li><Check size={15} /> 2 team members</li><li><Check size={15} /> Monthly billing</li><li><Check size={15} /> Email support only</li><li><Check size={15} /> Installation visit included</li><li><Check size={15} /> Incident logging &amp; review</li></ul><a className="button button-outline pricing-action" href="https://wa.me/917003276998?text=Hello%20Retra%2C%20please%20share%20details%20about%20your%20plans." target="_blank" rel="noopener noreferrer">Ask about this plan <ArrowUpRight size={15} /></a></article><article className="pricing-card pricing-featured"><span className="pricing-kicker">02 / PROFESSIONAL</span><span className="pricing-badge">MOST POPULAR</span><h3>Professional</h3><p className="pricing-summary">For active campus deployment with broader support.</p><div className="pricing-price">₹8,000–15,000<span>/month</span></div><ul><li><Check size={15} /> 10–20 cameras</li><li><Check size={15} /> 5–7 team members</li><li><Check size={15} /> Monthly billing</li><li><Check size={15} /> Email + WhatsApp support</li><li><Check size={15} /> Installation visit + emergency support</li><li><Check size={15} /> Staff training &amp; onboarding</li></ul><a className="button button-lime pricing-action" href="https://wa.me/917003276998?text=Hello%20Retra%2C%20please%20share%20Professional%20plan%20details." target="_blank" rel="noopener noreferrer">Discuss Professional <ArrowUpRight size={15} /></a></article><article className="pricing-card"><span className="pricing-kicker">03 / ENTERPRISE</span><h3>Enterprise</h3><p className="pricing-summary">For larger campuses or educational groups.</p><div className="pricing-price">₹15,000–30,000<span>/month</span></div><ul><li><Check size={15} /> 20–40 cameras</li><li><Check size={15} /> 10–15 team members</li><li><Check size={15} /> Monthly billing</li><li><Check size={15} /> Email + WhatsApp + on-site support</li><li><Check size={15} /> Installation visit + emergency support</li><li><Check size={15} /> Dedicated account manager</li></ul><a className="button button-outline pricing-action" href="https://wa.me/917003276998?text=Hello%20Retra%2C%20please%20share%20details%20about%20your%20plans." target="_blank" rel="noopener noreferrer">Ask about this plan <ArrowUpRight size={15} /></a></article></div><p className="pricing-disclaimer"><LockKeyhole size={13} /> These are indicative monthly ranges, not an online checkout. Contact the team to confirm camera count, deployment scope and final pricing.</p><div className="pricing-contact-actions"><button type="button" className="button button-outline" onClick={() => openInquiry('Request pilot details')}><ArrowUpRight size={15}/> Send an enquiry</button><a className="button button-outline" href="mailto:campusguard43@gmail.com?subject=Retra%20pricing%20enquiry"><ArrowUpRight size={15}/> Email about plans</a><a className="button button-lime" href="https://wa.me/917003276998?text=Hello%20Retra%2C%20I%27d%20like%20to%20discuss%20plans." target="_blank" rel="noopener noreferrer">WhatsApp about plans <ArrowUpRight size={15}/></a></div></div></section></div>}
-    {modal === 'login' && <LoginModal close={() => setModal(null)} onApply={() => setModal('access')} onApproved={() => { setIsAuthenticated(true); setModal(null); window.scrollTo({ top: 0, behavior: 'auto' }) }} />}
-    {modal === 'product' && <div className="modal-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setModal(null) }}><section className="access-modal info-modal" role="dialog" aria-modal="true" aria-labelledby="portal-title"><button className="modal-close" onClick={() => setModal(null)} aria-label="Close"><X size={18} /></button><span className="eyebrow">Customer access</span><h2 id="portal-title">A portal with purpose</h2><p className="modal-intro">The web portal is intentionally read-only: it will show camera names, locations, active/offline status and text notifications. Camera setup, live streams and incident footage remain in the Windows desktop application.</p><div className="portal-status"><LockKeyhole size={18} /><span><b>Read-only web access</b><small>Camera and notification data appear when desktop sync is connected.</small></span></div><button className="button button-dark" onClick={() => { setModal(null); openAccess() }}>Apply for early access <ArrowUpRight size={15} /></button></section></div>}
-    </div>}
-    {isAuthenticated && modal === 'access' && <AccessModal close={() => setModal(null)} onLogin={() => setModal('login')} />}
-    {isAuthenticated && modal === 'login' && <LoginModal close={() => setModal(null)} onApply={() => setModal('access')} onApproved={() => { setIsAuthenticated(true); setModal(null) }} />}
+    {modal === 'login' && <LoginModal close={() => setModal(null)} onApply={() => setModal('access')} onApproved={() => { setIsAuthenticated(true); setModal(null) }} />}
   </main>
 }
 
