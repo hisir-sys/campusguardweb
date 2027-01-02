@@ -3,6 +3,10 @@ import { useEffect, useRef, useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import PrivacyPolicy from './PrivacyPolicy'
 import Landing from './landing/Landing'
+import CustomerApp from './account/CustomerApp'
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css'
+import '@fontsource-variable/schibsted-grotesk/wght.css'
+import './admin.css'
 import { FlowProgress, PasswordField, PasswordMeter } from './flow-ui'
 
 const supabase = createClient(
@@ -11,16 +15,11 @@ const supabase = createClient(
   { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } },
 )
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Activity, BellRing, Check, ChevronDown,
-  LockKeyhole, Menu,
-  Monitor, ScanEye, ShieldCheck, X,
+  ArrowLeft, ArrowRight, ArrowUpRight, Activity, BellRing, Check,
+  LockKeyhole, ShieldCheck, X,
 } from 'lucide-react'
 
 type ModalName = 'access' | 'login' | null
-
-function Brand({ light = false }: { light?: boolean }) {
-  return <a className="brand" href="#top" aria-label="Retra home"><img className="brand-image" src={light ? "/campusguard-logo.svg" : "/campusguard-logo-white.svg"} alt="Retra" /></a>
-}
 
 function AccessModal({ close, onLogin }: { close: () => void; onLogin: () => void }) {
   const [submitted, setSubmitted] = useState(false)
@@ -199,7 +198,7 @@ function PasswordResetPage() {
   }
 
   return <main className="admin-page">
-    <header className="admin-header"><a className="brand" href="/" aria-label="Retra home"><img className="brand-image" src="/campusguard-logo-white.svg" alt="Retra" /></a><span className="admin-label">ACCOUNT SECURITY</span><a href="/" className="admin-back">Back to website ↗</a></header>
+    <header className="admin-header"><a className="brand" href="/" aria-label="Retra home"><img className="brand-image" src="/campusguard-logo.svg" alt="Retra" /></a><span className="admin-label">Account security</span><a href="/" className="admin-back">Back to website ↗</a></header>
     <section className="admin-login access-modal" aria-labelledby="reset-title">
       <span className="eyebrow">Password recovery</span>
       <h1 id="reset-title">{done ? 'Password updated.' : 'Choose a new password.'}</h1>
@@ -497,8 +496,8 @@ function AdminPanel() {
 
   const header = (
     <header className="admin-header">
-      <a className="brand" href="/" aria-label="Retra home"><img className="brand-image" src="/campusguard-logo-white.svg" alt="Retra" /></a>
-      <span className="admin-label">ADMINISTRATION / PRIVATE</span>
+      <a className="brand" href="/" aria-label="Retra home"><img className="brand-image" src="/campusguard-logo.svg" alt="Retra" /></a>
+      <span className="admin-label">Private administration</span>
       <a href="/" className="admin-back">Back to website ↗</a>
     </header>
   )
@@ -544,21 +543,21 @@ function AdminPanel() {
           <button className="button button-outline" onClick={() => void logout()}>Log out</button>
         </div>
         <div className="admin-commandline">
-          <div className="admin-live-indicator"><i /> SYSTEM OVERVIEW <span>LIVE DATA</span></div>
-          <div className="admin-commandline-right"><span><Activity size={13} /> OWNER ANALYTICS</span><span>{new Date().toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
+          <div className="admin-live-indicator"><i /> Overview <span>Live data</span></div>
+          <div className="admin-commandline-right"><span><Activity size={13} /> Owner analytics</span><span>{new Date().toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
         </div>
         <div className="admin-stats admin-kpi-grid">
-          <article className="admin-kpi admin-kpi-pending"><div className="admin-kpi-top"><span>PENDING REVIEW</span><span className="admin-kpi-icon"><Activity size={16} /></span></div><strong>{stats.pending}</strong><small>{stats.pending === 1 ? 'Application needs' : 'Applications need'} attention</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div></article>
-          <article className="admin-kpi admin-kpi-approved"><div className="admin-kpi-top"><span>APPROVED ACCESS</span><span className="admin-kpi-icon"><Check size={16} /></span></div><strong>{stats.approved}</strong><small>Approved customer accounts</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div></article>
-          <article className="admin-kpi admin-kpi-rejected"><div className="admin-kpi-top"><span>REJECTED</span><span className="admin-kpi-icon"><X size={16} /></span></div><strong>{stats.rejected}</strong><small>Applications declined</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div></article>
-          <article className="admin-kpi admin-kpi-inquiries"><div className="admin-kpi-top"><span>TOTAL INQUIRIES</span><span className="admin-kpi-icon"><BellRing size={16} /></span></div><strong>{inquiryStats.total}</strong><small>Potential customer conversations</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div></article>
+          <article className="admin-kpi admin-kpi-pending"><div className="admin-kpi-top"><span>Pending review</span><span className="admin-kpi-icon"><Activity size={16} /></span></div><strong>{stats.pending}</strong><small>{stats.pending === 1 ? 'Application needs' : 'Applications need'} attention</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div></article>
+          <article className="admin-kpi admin-kpi-approved"><div className="admin-kpi-top"><span>Approved access</span><span className="admin-kpi-icon"><Check size={16} /></span></div><strong>{stats.approved}</strong><small>Approved customer accounts</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div></article>
+          <article className="admin-kpi admin-kpi-rejected"><div className="admin-kpi-top"><span>Rejected</span><span className="admin-kpi-icon"><X size={16} /></span></div><strong>{stats.rejected}</strong><small>Applications declined</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div></article>
+          <article className="admin-kpi admin-kpi-inquiries"><div className="admin-kpi-top"><span>Total inquiries</span><span className="admin-kpi-icon"><BellRing size={16} /></span></div><strong>{inquiryStats.total}</strong><small>Potential customer conversations</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} />)}</div></article>
         </div>
         <div className="admin-analytics-grid">
           <article className="admin-analytics-card admin-status-chart">
             <div className="admin-panel-top"><div><span className="admin-panel-eyebrow">Application health</span><h2>Access distribution</h2></div><span className="admin-panel-tag">All records</span></div>
             <div className="admin-chart-body">
-              <div className="admin-donut" role="img" aria-label={`Application distribution: ${stats.pending} pending, ${stats.approved} approved, ${stats.rejected} rejected`}>
-                <div><strong>{stats.pending + stats.approved + stats.rejected}</strong><span>APPLICATIONS</span></div>
+              <div className="admin-donut" style={{ '--pending-share': `${stats.pending / Math.max(1, stats.pending + stats.approved + stats.rejected) * 100}%`, '--approved-share': `${stats.approved / Math.max(1, stats.pending + stats.approved + stats.rejected) * 100}%` } as React.CSSProperties} role="img" aria-label={`Application distribution: ${stats.pending} pending, ${stats.approved} approved, ${stats.rejected} rejected`}>
+                <div><strong>{stats.pending + stats.approved + stats.rejected}</strong><span>applications</span></div>
               </div>
               <div className="admin-chart-legend">
                 <div><i className="legend-pending" /><span>Pending</span><b>{stats.pending}</b></div>
@@ -569,7 +568,7 @@ function AdminPanel() {
             <p className="admin-chart-footnote">Distribution is calculated from the current application records.</p>
           </article>
           <article className="admin-analytics-card admin-activity-card">
-            <div className="admin-panel-top"><div><span className="admin-panel-eyebrow">Workspace snapshot</span><h2>Incoming activity</h2></div><span className="admin-panel-tag"><i /> CURRENT</span></div>
+            <div className="admin-panel-top"><div><span className="admin-panel-eyebrow">Workspace snapshot</span><h2>Incoming activity</h2></div><span className="admin-panel-tag"><i /> Current</span></div>
             <div className="admin-activity-total"><strong>{applications.length + inquiries.length}</strong><span>records currently loaded</span></div>
             <div className="admin-activity-bars" aria-label="Current record counts">
               <div className="admin-activity-row"><span>Applications</span><div><i style={{ width: `${Math.max(4, applications.length / Math.max(applications.length, inquiries.length, 1) * 100)}%` }} /></div><b>{applications.length}</b></div>
@@ -637,10 +636,10 @@ function AdminPanel() {
         {section === 'inquiries' && (
           <div className="admin-section">
             <div className="admin-stats inquiry-stats">
-              <article><span>ALL INQUIRIES</span><strong>{inquiryStats.total}</strong></article>
-              <article><span>PILOT DETAILS</span><strong>{inquiryStats.pilots}</strong></article>
-              <article><span>DEPLOYMENT</span><strong>{inquiryStats.deployments}</strong></article>
-              <article><span>MULTI-SITE</span><strong>{inquiryStats.multiSite}</strong></article>
+              <article><span>All inquiries</span><strong>{inquiryStats.total}</strong></article>
+              <article><span>Pilot details</span><strong>{inquiryStats.pilots}</strong></article>
+              <article><span>Deployment</span><strong>{inquiryStats.deployments}</strong></article>
+              <article><span>Multi-site</span><strong>{inquiryStats.multiSite}</strong></article>
             </div>
             <div className="admin-application-list">
               {inquiries.map(item => (
@@ -658,7 +657,7 @@ function AdminPanel() {
         <section className="admin-section" aria-labelledby="admin-analytics-title">
           <div className="admin-list-heading"><div><h2 id="admin-analytics-title">Activity &amp; scaling analytics</h2><p>Live totals from loaded records; these are operational request metrics, not visitor/page-view tracking.</p></div></div>
           <div className="admin-stats admin-kpi-grid">
-            {analyticsCounts.map(item => <article className="admin-kpi" key={item.label}><div className="admin-kpi-top"><span>{item.label.toUpperCase()}</span><span className="admin-kpi-icon"><Activity size={16}/></span></div><strong>{item.value}</strong><small>Current records</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({length:10},(_,i)=><i key={i}/>)}</div></article>)}
+            {analyticsCounts.map(item => <article className="admin-kpi" key={item.label}><div className="admin-kpi-top"><span>{item.label}</span><span className="admin-kpi-icon"><Activity size={16}/></span></div><strong>{item.value}</strong><small>Current records</small><div className="admin-kpi-spark" aria-hidden="true">{Array.from({length:10},(_,i)=><i key={i}/>)}</div></article>)}
           </div>
           <article className="admin-analytics-card" style={{ marginTop: 18 }}>
             <div className="admin-panel-top"><div><span className="admin-panel-eyebrow">Request volume</span><h2>Current workload by category</h2></div><span className="admin-panel-tag">Current snapshot</span></div>
@@ -673,236 +672,8 @@ function AdminPanel() {
   )
 }
 
-type SyncServer = { server_id: string; server_name: string; app_version: string | null; cameras_total: number; cameras_ai_enabled: number; cameras_online: number | null; open_incidents: number; last_seen: string }
-type SyncIncident = { server_id: string; incident_id: string; camera_name: string; happened_at: string; event: string; confidence: number; severity: string; status: string; has_footage: boolean }
-type SyncData = { servers: SyncServer[]; incidents: SyncIncident[] }
-
-const timeAgo = (iso: string) => {
-  const seconds = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000))
-  if (seconds < 90) return 'just now'
-  if (seconds < 5400) return `${Math.round(seconds / 60)} min ago`
-  if (seconds < 129600) return `${Math.round(seconds / 3600)} h ago`
-  return new Date(iso).toLocaleDateString()
-}
-const serverOnline = (server: SyncServer) => Date.now() - new Date(server.last_seen).getTime() < 3 * 60 * 1000
-
-function useSyncData() {
-  const [data, setData] = useState<SyncData | null>(null)
-  const [error, setError] = useState('')
-  const [loaded, setLoaded] = useState(false)
-  useEffect(() => {
-    let active = true
-    const load = async () => {
-      try {
-        const { data: auth } = await supabase.auth.getSession()
-        const token = auth.session?.access_token
-        if (!token) return
-        const response = await fetch('/api/sync-data', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' })
-        const result = await response.json().catch(() => ({}))
-        if (!active) return
-        if (!response.ok) throw new Error(result.error || 'Could not load synced data.')
-        setData(result as SyncData); setError('')
-      } catch (e) {
-        if (active) setError(e instanceof Error ? e.message : 'Could not load synced data.')
-      } finally { if (active) setLoaded(true) }
-    }
-    load()
-    const timer = window.setInterval(load, 30000)
-    return () => { active = false; window.clearInterval(timer) }
-  }, [])
-  return { data, error, loaded }
-}
-
-function SyncedServers({ servers }: { servers: SyncServer[] }) {
-  return <div className="sync-table-wrap"><table className="sync-table"><thead><tr><th>Server</th><th>Status</th><th>Cameras</th><th>AI on</th><th>Open incidents</th><th>Last update</th></tr></thead><tbody>
-    {servers.map(server => <tr key={server.server_id}><td><b>{server.server_name}</b>{server.app_version && <small>v{server.app_version}</small>}</td><td><span className={serverOnline(server) ? 'sync-pill sync-pill-ok' : 'sync-pill sync-pill-off'}>{serverOnline(server) ? 'Online' : 'Offline'}</span></td><td>{server.cameras_online === null ? server.cameras_total : `${server.cameras_online} / ${server.cameras_total} live`}</td><td>{server.cameras_ai_enabled}</td><td>{server.open_incidents}</td><td>{timeAgo(server.last_seen)}</td></tr>)}
-  </tbody></table></div>
-}
-
-function SyncedIncidents({ incidents, servers, limit }: { incidents: SyncIncident[]; servers: SyncServer[]; limit?: number }) {
-  const names = new Map(servers.map(server => [server.server_id, server.server_name]))
-  const rows = limit ? incidents.slice(0, limit) : incidents
-  return <div className="sync-table-wrap"><table className="sync-table"><thead><tr><th>Severity</th><th>Camera</th><th>Server</th><th>Time</th><th>Confidence</th><th>Status</th></tr></thead><tbody>
-    {rows.map(item => <tr key={item.server_id + item.incident_id}><td><span className={`sync-pill sync-sev-${item.severity.toLowerCase()}`}>{item.severity}</span></td><td><b>{item.camera_name}</b><small>{item.incident_id}</small></td><td>{names.get(item.server_id) ?? '—'}</td><td>{new Date(item.happened_at).toLocaleString()}</td><td>{Math.round(item.confidence * 100)}%</td><td>{item.status.replace('_', ' ')}</td></tr>)}
-  </tbody></table></div>
-}
-
-type AccountProfile = { email: string; full_name: string; school_name: string; phone: string; alert_phones: string[] }
-
-function AccountDetails() {
-  const [profile, setProfile] = useState<AccountProfile | null>(null)
-  const [alerts, setAlerts] = useState<string[]>([''])
-  const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
-  const call = async (init?: RequestInit) => {
-    const { data } = await supabase.auth.getSession()
-    const token = data.session?.access_token
-    if (!token) throw new Error('Please sign in again.')
-    const response = await fetch('/api/profile', { ...init, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, cache: 'no-store' })
-    const result = await response.json().catch(() => ({}))
-    if (!response.ok) throw new Error(result.error || 'Something went wrong.')
-    return result as AccountProfile
-  }
-  useEffect(() => {
-    call().then(p => { setProfile(p); setAlerts(p.alert_phones.length ? p.alert_phones : ['']) }).catch(e => setError(e instanceof Error ? e.message : 'Could not load your details.'))
-  }, [])
-  if (!profile) return <div className="workspace-content"><article className="workspace-panel workspace-full-panel"><div className="workspace-empty"><b>{error || 'Loading your details…'}</b></div></article></div>
-  const set = (key: 'full_name' | 'school_name' | 'phone', value: string) => setProfile({ ...profile, [key]: value })
-  const save = async (event: React.FormEvent) => {
-    event.preventDefault(); setBusy(true); setError(''); setMessage('')
-    try {
-      const next = await call({ method: 'PUT', body: JSON.stringify({ full_name: profile.full_name, school_name: profile.school_name, phone: profile.phone, alert_phones: alerts.filter(n => n.trim()) }) })
-      setProfile(next); setAlerts(next.alert_phones.length ? next.alert_phones : ['']); setMessage('Saved. The phone app and desktop app will show the same details.')
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not save your details.') }
-    finally { setBusy(false) }
-  }
-  return <div className="workspace-content"><article className="workspace-panel workspace-full-panel">
-    <div className="workspace-panel-head"><div><span className="eyebrow">Your account</span><h2>Account details</h2></div><span className="workspace-chip">{profile.email}</span></div>
-    <form className="account-form" onSubmit={save}>
-      <label>Your name<input value={profile.full_name} maxLength={80} onChange={e => set('full_name', e.target.value)} placeholder="Full name" /></label>
-      <label>School or college<input value={profile.school_name} maxLength={120} onChange={e => set('school_name', e.target.value)} placeholder="School name" /></label>
-      <label>Your phone number<input value={profile.phone} maxLength={20} inputMode="tel" onChange={e => set('phone', e.target.value)} placeholder="+91 70000 00000" /></label>
-      <fieldset><legend>Phone numbers that get alerts (up to 5)</legend>
-        {alerts.map((number, index) => <div className="account-alert-row" key={index}>
-          <input value={number} maxLength={20} inputMode="tel" placeholder="+91 70000 00000" aria-label={`Alert number ${index + 1}`} onChange={e => setAlerts(alerts.map((n, i) => i === index ? e.target.value : n))} />
-          {alerts.length > 1 && <button type="button" className="workspace-text-button" onClick={() => setAlerts(alerts.filter((_, i) => i !== index))}>Remove</button>}
-        </div>)}
-        {alerts.length < 5 && <button type="button" className="workspace-text-button" onClick={() => setAlerts([...alerts, ''])}>+ Add another number</button>}
-      </fieldset>
-      <p className="account-note">Your sign-in email cannot be changed here. These details are shared with the Retra phone and desktop apps.</p>
-      {error && <p className="form-note" role="alert">{error}</p>}
-      {message && <p className="form-note" role="status">{message}</p>}
-      <button className="button button-lime" disabled={busy}>{busy ? 'Saving…' : 'Save details'}</button>
-    </form>
-  </article></div>
-}
-
-function CustomerWorkspace() {
-  const sync = useSyncData()
-  const servers = sync.data?.servers ?? []
-  const incidents = sync.data?.incidents ?? []
-  const hasSync = servers.length > 0
-  const camerasTotal = servers.reduce((sum, server) => sum + server.cameras_total, 0)
-  const knownOnline = servers.filter(server => server.cameras_online !== null)
-  const camerasOnline = knownOnline.reduce((sum, server) => sum + (server.cameras_online ?? 0), 0)
-  const openIncidents = servers.reduce((sum, server) => sum + server.open_incidents, 0)
-  const lastUpdate = hasSync ? timeAgo(servers.map(server => server.last_seen).sort().slice(-1)[0]) : ''
-  const [activeTab, setActiveTab] = useState<'overview' | 'cameras' | 'notifications' | 'account'>('overview')
-  return <section className="customer-workspace" aria-labelledby="workspace-title">
-    <div className="workspace-shell">
-      <div className="workspace-heading">
-        <div><span className="eyebrow"><span className="eyebrow-line" /> Private customer area</span><h1 id="workspace-title">Campus overview</h1><p>A read-only view of camera availability and safety notifications. Camera controls and footage stay in the Retra desktop application.</p></div>
-        <div className="workspace-session"><span className="workspace-session-dot" /> APPROVED ACCOUNT <small>Read-only access</small></div>
-      </div>
-      <nav className="workspace-tabs" aria-label="Customer workspace">
-        <button className={activeTab === 'overview' ? 'workspace-tab active' : 'workspace-tab'} onClick={() => setActiveTab('overview')}><Activity size={15} /> Overview</button>
-        <button className={activeTab === 'cameras' ? 'workspace-tab active' : 'workspace-tab'} onClick={() => setActiveTab('cameras')}><Monitor size={15} /> Cameras</button>
-        <button className={activeTab === 'notifications' ? 'workspace-tab active' : 'workspace-tab'} onClick={() => setActiveTab('notifications')}><BellRing size={15} /> Alerts &amp; notifications</button>
-        <button className={activeTab === 'account' ? 'workspace-tab active' : 'workspace-tab'} onClick={() => setActiveTab('account')}><LockKeyhole size={15} /> Account</button>
-      </nav>
-      {activeTab === 'account' && <AccountDetails />}
-      {activeTab === 'overview' && <div className="workspace-content">
-        <div className="workspace-stat-grid">
-          <article className="workspace-stat"><span>CAMERAS REGISTERED</span><strong>{hasSync ? camerasTotal : '—'}</strong><small>{hasSync ? `${servers.length} server${servers.length === 1 ? '' : 's'} · updated ${lastUpdate}` : sync.error || (sync.loaded ? 'Waiting for the desktop app to sync' : 'Loading…')}</small><Monitor size={18} /></article>
-          <article className="workspace-stat"><span>CAMERAS ACTIVE</span><strong>{hasSync && knownOnline.length ? camerasOnline : '—'}</strong><small>{hasSync && knownOnline.length ? 'Reported live by your servers' : 'Live status not reported yet'}</small><Activity size={18} /></article>
-          <article className="workspace-stat"><span>OPEN INCIDENTS</span><strong>{hasSync ? openIncidents : 0}</strong><small>{hasSync ? `${incidents.length} recent incident${incidents.length === 1 ? '' : 's'} synced` : 'No incidents synced yet'}</small><BellRing size={18} /></article>
-        </div>
-      <section className="workspace-learning" aria-labelledby="workspace-guide-title">
-        <div className="workspace-learning-heading"><span className="eyebrow"><span className="eyebrow-line" /> Retra field guide</span><h2 id="workspace-guide-title">Know the workflow.<br/><em>Stay ready</em></h2><p>Short, practical guidance for using Retra responsibly. These interactive guides are informational and do not change your cameras, settings or alerts.</p></div>
-        <div className="workspace-learning-grid">
-          <article className="workspace-learning-card"><div className="workspace-learning-visual"><span className="workspace-learning-orbit"/><span className="workspace-learning-node"><ScanEye size={24}/></span><span className="workspace-learning-chip">POTENTIAL SIGNAL</span></div><span className="workspace-learning-kicker">01 / UNDERSTAND ALERTS</span><h3>A signal is a prompt—not a conclusion.</h3><p>AI can miss events or flag activity that needs context. Follow your campus procedures and have trained staff review before deciding what action is appropriate.</p><details className="workspace-learning-details"><summary>What should staff check? <ChevronDown size={15}/></summary><ul><li>Confirm the time and camera location.</li><li>Review available context in the desktop app.</li><li>Record the outcome according to campus policy.</li></ul></details></article>
-          <article className="workspace-learning-card"><div className="workspace-learning-visual workspace-learning-visual-steps"><span><b>01</b> Notice</span><i/><span><b>02</b> Review</span><i/><span><b>03</b> Respond</span></div><span className="workspace-learning-kicker">02 / PREPARE YOUR TEAM</span><h3>Keep the response human-led.</h3><p>A clear routine helps teams handle notifications consistently without treating an automated result as proof or replacing established safeguarding procedures.</p><details className="workspace-learning-details"><summary>Open the quick checklist <ChevronDown size={15}/></summary><ul><li>Know who is responsible for reviewing alerts.</li><li>Agree how concerns should be escalated.</li><li>Keep access and incident records limited to authorised staff.</li></ul></details></article>
-          <article className="workspace-learning-card"><div className="workspace-learning-visual workspace-learning-visual-coverage"><span className="workspace-coverage-ring ring-one"/><span className="workspace-coverage-ring ring-two"/><span className="workspace-coverage-pin"><Monitor size={21}/></span><span className="workspace-learning-chip">COVERAGE REVIEW</span></div><span className="workspace-learning-kicker">03 / CHECK YOUR READINESS</span><h3>Make camera coverage easier to review.</h3><p>Use a simple routine to check whether your team knows which areas are covered and who to contact when a camera reports offline.</p><details className="workspace-learning-details"><summary>Open the readiness checklist <ChevronDown size={15}/></summary><ul><li>Keep a current list of camera names and locations in your local records.</li><li>Know who checks offline cameras and how issues are reported.</li><li>Review coverage gaps with your authorised campus team.</li></ul></details></article>
-        </div>
-      </section>
-        <div className="workspace-panel-grid">
-          <article className="workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">Camera inventory</span><h2>Attached cameras</h2></div><button className="workspace-text-button" onClick={() => setActiveTab('cameras')}>View inventory <ArrowRight size={14} /></button></div>{hasSync ? <SyncedServers servers={servers} /> : <div className="workspace-empty"><span className="workspace-empty-icon"><Monitor size={20} /></span><b>Waiting for your first sync</b><p>Sign in to the Retra desktop app or server with this same account. Camera totals and server status appear here automatically. Cameras cannot be added or controlled from the website.</p></div>}</article>
-          <article className="workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">Recent updates</span><h2>Alerts &amp; notifications</h2></div><button className="workspace-text-button" onClick={() => setActiveTab('notifications')}>View alerts <ArrowRight size={14} /></button></div>{incidents.length ? <SyncedIncidents incidents={incidents} servers={servers} limit={5} /> : <div className="workspace-empty"><span className="workspace-empty-icon"><BellRing size={20} /></span><b>No incidents yet</b><p>Incidents detected by your servers appear here with severity, camera and time only. No footage is shown on the web.</p></div>}</article>
-        </div>
-        <p className="workspace-footnote"><LockKeyhole size={13} /> Read-only web access · No camera controls · No live video · No incident footage</p>
-      </div>}
-      {activeTab === 'cameras' && <div className="workspace-content"><article className="workspace-panel workspace-full-panel"><div className="workspace-panel-head"><div><span className="eyebrow">Read-only inventory</span><h2>Camera locations &amp; status</h2></div><span className="workspace-chip">{hasSync ? `Synced ${lastUpdate}` : 'Desktop sync pending'}</span></div>{hasSync ? <SyncedServers servers={servers} /> : <div className="workspace-empty workspace-empty-large"><span className="workspace-empty-icon"><Monitor size={22} /></span><b>No data has synced yet</b><p>Sign in to the desktop app or server with this account and keep it running. Totals and server status appear here automatically.</p></div>}</article></div>}
-      {activeTab === 'notifications' && <div className="workspace-content"><article className="workspace-panel workspace-full-panel"><div className="workspace-panel-head"><div><span className="eyebrow">Notification centre</span><h2>Alerts &amp; notifications</h2></div><span className="workspace-chip">{incidents.length ? `${incidents.length} recent` : 'No incidents yet'}</span></div>{incidents.length ? <SyncedIncidents incidents={incidents} servers={servers} /> : <div className="workspace-empty workspace-empty-large"><span className="workspace-empty-icon"><BellRing size={22} /></span><b>No incidents have synced</b><p>When your servers detect an incident it appears here with severity, camera, time and status. Footage stays on your own server and is never shown on the web.</p></div>}</article></div>}
-    </div>
-  </section>
-}
-
-
-function CustomerResources() {
-  const [approval, setApproval] = useState<{login_status:string;payment_status:string;downloadAvailable:boolean}>({ login_status: 'pending', payment_status: 'pending', downloadAvailable: false })
-  const [downloadBusy, setDownloadBusy] = useState(false)
-  const [downloadError, setDownloadError] = useState('')
-  const loadApproval = async () => {
-    const { data } = await supabase.auth.getSession()
-    const token = data.session?.access_token
-    if (!token) return
-    const response = await fetch('/api/download-requests', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' })
-    const result = await response.json().catch(() => ({}))
-    if (response.ok) setApproval({ login_status: result.login_status || 'pending', payment_status: result.payment_status || 'pending', downloadAvailable: Boolean(result.downloadAvailable) })
-    else setDownloadError(result.error || 'Could not load approval status.')
-  }
-  useEffect(() => { void loadApproval() }, [])
-  const getApprovedDownload = async () => {
-    setDownloadBusy(true); setDownloadError('')
-    try {
-      const { data } = await supabase.auth.getSession()
-      const token = data.session?.access_token
-      if (!token) throw new Error('Please sign in again.')
-      const response = await fetch('/api/secure-download', { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' })
-      const result = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(result.error || 'Download is not available yet.')
-      window.location.assign(result.url)
-    } catch (e) { setDownloadError(e instanceof Error ? e.message : 'Could not start download.') }
-    finally { setDownloadBusy(false) }
-  }
-  return <div className="customer-resources">
-    <section className="customer-resource-section" id="customer-how-it-works" data-theme="dark"><div className="section-shell"><span className="eyebrow"><span className="eyebrow-line" /> Customer guide</span><h2>How Retra works</h2><p className="customer-resource-lead">A desktop-first workflow, with people making the decisions at every step.</p><div className="how-steps" data-scroll="progress"><article><span>01</span><h3>Connect cameras</h3><p>Configure compatible cameras in the Windows app. Camera setup remains desktop-only.</p></article><article><span>02</span><h3>Analyse locally</h3><p>The installed AI model analyses video sequences and may flag a potential event.</p></article><article><span>03</span><h3>Review and respond</h3><p>Staff check context, follow campus procedures and decide the appropriate next action.</p></article></div></div></section>
-    <section className="customer-resource-section customer-ai-section" id="customer-ai-pipeline" data-theme="light"><div className="section-shell"><span className="eyebrow"><span className="eyebrow-line" /> Detailed AI pipeline</span><h2>From camera input to a<br /><em>human-reviewed alert</em></h2><p className="customer-resource-lead">This is a conceptual flowchart of the intended workflow, not live model telemetry. Actual implementation depends on the installed model and configuration.</p><div className="customer-flowchart" data-scroll="progress"><article><b>01</b><h3>Capture</h3><p>Camera frames enter the desktop workflow.</p></article><span>→</span><article><b>02</b><h3>Prepare</h3><p>Frames are sampled and shaped into model input.</p></article><span>→</span><article><b>03</b><h3>Analyse</h3><p>Temporal patterns are evaluated by the installed model.</p></article><span>→</span><article><b>04</b><h3>Flag</h3><p>A candidate event can trigger an alert for review.</p></article><span>→</span><article className="customer-flow-human"><b>05</b><h3>Human review</h3><p>Staff assess context and decide what action is appropriate.</p></article></div><p className="customer-resource-note"><LockKeyhole size={14}/> AI alerts can be wrong. They support staff review and must not be treated as proof of an incident.</p></div></section>
-    <section className="customer-resource-section customer-neural-section" id="customer-neural-network" data-theme="dark"><div className="section-shell"><span className="eyebrow"><span className="eyebrow-line" /> Neural network / conceptual view</span><h2>The neural network</h2><p className="customer-resource-lead">A visual explanation of how connected processing stages can learn patterns across a sequence. This graphic is illustrative—not a live view of model internals or performance.</p><div className="customer-neural-visual"><div className="customer-neural-meta"><span><i/> CONCEPTUAL NETWORK</span><span>SEQUENCE → SIGNAL</span></div><svg className="customer-neural-svg" viewBox="0 0 900 270" role="img" aria-label="Illustrative neural network with connected input, hidden and output nodes"><g className="customer-neural-links"><path d="M70 135L220 48L390 85L560 40L730 92L830 135M70 135L220 135L390 85L560 135L730 92L830 135M70 135L220 222L390 185L560 230L730 178L830 135M220 48L220 135L220 222M390 85L390 185M560 40L560 135L560 230M730 92L730 178"/></g><g className="customer-neural-nodes"><circle cx="70" cy="135" r="15"/><circle cx="220" cy="48" r="10"/><circle cx="220" cy="135" r="13"/><circle cx="220" cy="222" r="10"/><circle cx="390" cy="85" r="13"/><circle cx="390" cy="185" r="11"/><circle cx="560" cy="40" r="9"/><circle cx="560" cy="135" r="16"/><circle cx="560" cy="230" r="9"/><circle cx="730" cy="92" r="12"/><circle cx="730" cy="178" r="10"/><circle cx="830" cy="135" r="15"/></g><path className="customer-neural-pulse" d="M70 135L220 48L390 85L560 135L730 92L830 135"/></svg><div className="customer-neural-labels"><span>INPUT SEQUENCE</span><span>LEARNED FEATURES</span><span>MODEL OUTPUT</span></div></div><p className="customer-resource-note"><LockKeyhole size={14}/> Network visualisation is explanatory only. It does not expose actual weights, activations, confidence values or live inference.</p></div></section>
-    <section className="customer-resource-section customer-download-section" id="customer-downloads" data-theme="light"><div className="section-shell customer-download-inner"><div><span className="eyebrow"><span className="eyebrow-line" /> Desktop application</span><h2>Get the full Retra workflow</h2><p>Your application is reviewed once. Login access and payment are approved separately by the Retra owner; both approvals are required before the installer is available.</p><div className="download-actions"><span className={'admin-status status-' + approval.login_status}>Login: {approval.login_status}</span><span className={'admin-status status-' + approval.payment_status}>Payment: {approval.payment_status}</span>{approval.login_status === 'approved' && approval.payment_status === 'approved' && <button className="button button-lime" disabled={downloadBusy || !approval.downloadAvailable} onClick={() => void getApprovedDownload()}>{downloadBusy ? 'Preparing secure download…' : 'Download Retra for Windows'} <ArrowUpRight size={15}/></button>}</div>{approval.login_status !== 'approved' || approval.payment_status !== 'approved' ? <small className="download-note"><LockKeyhole size={12}/> Both approvals are still required. You do not need to submit another request.</small> : !approval.downloadAvailable ? <small className="download-note"><LockKeyhole size={12}/> Your access is approved, but the private installer has not been uploaded yet. Contact the owner.</small> : <small className="download-note">Both approvals are complete. Your secure installer is ready.</small>}{downloadError && <p className="form-note" role="alert">{downloadError}</p>}</div><div className="customer-download-card" data-scroll="parallax" data-depth="-26"><Monitor size={34}/><b>Retra for Windows</b><span>CAMERAS · LOCAL AI · INCIDENT REVIEW</span><small>{approval.login_status === 'approved' && approval.payment_status === 'approved' ? 'Both approvals complete' : 'Two approvals required'}</small></div></div></section><section className="customer-resource-section customer-pilot-section" id="customer-pricing" data-theme="dark"><div className="section-shell"><div className="section-heading"><div><span className="eyebrow"><span className="eyebrow-line" /> PRICING &amp; PILOTS</span><h2>Plan the right-sized<br /><em>evaluation</em></h2></div><p>Contact us to discuss a plan that fits your campus. We’ll understand your needs and agree on scope and pricing directly.</p></div><div className="customer-pilot-grid"><article><span>01 / STARTER</span><h3>Starter</h3><p>Perfect for a focused pilot to explore the workflow and understand the impact on your campus.</p><div className="customer-plan-price">₹2,500–8,000<span>/month</span></div><ul><li>4–10 cameras</li><li>2 team members</li><li>Monthly billing</li><li>Email support only</li><li>Installation visit included</li><li>Incident logging &amp; review</li></ul><b>Pricing based on camera count</b><a className="button button-outline" href="https://wa.me/917003276998?text=Hello%20Retra%2C%20I%27d%20like%20to%20request%20Starter%20pilot%20details%20for%20the%20%E2%82%B92500%E2%80%938000%2Fmonth%20plan." target="_blank" rel="noopener noreferrer">Request pilot details <ArrowUpRight size={15}/></a></article><article className="customer-plan-featured"><span>02 / PROFESSIONAL</span><h3>Professional</h3><p>Active deployment across your campus with priority support and on-site assistance for daily operations.</p><div className="customer-plan-price">₹8,000–15,000<span>/month</span></div><ul><li>10–20 cameras</li><li>5–7 team members</li><li>Monthly billing</li><li>Email + WhatsApp support</li><li>Installation visit + emergency support</li><li>Staff training &amp; onboarding</li></ul><b>Most popular · Pricing based on camera count</b><a className="button button-lime" href="https://wa.me/917003276998?text=Hello%20Retra%2C%20I%27d%20like%20to%20discuss%20the%20Professional%20plan%20for%20my%20campus." target="_blank" rel="noopener noreferrer">Discuss your campus <ArrowUpRight size={15}/></a></article><article><span>03 / ENTERPRISE</span><h3>Enterprise</h3><p>Multi-site coordination with on-site support and custom integration for large educational groups.</p><div className="customer-plan-price">₹15,000–30,000<span>/month</span></div><ul><li>20–40 cameras</li><li>10–15 team members</li><li>Monthly billing</li><li>Email + WhatsApp + on-site support</li><li>Installation visit + emergency support</li><li>Dedicated account manager</li></ul><b>Pricing based on camera count</b><a className="button button-outline" href="https://wa.me/917003276998?text=Hello%20Retra%2C%20I%27d%20like%20to%20discuss%20the%20Enterprise%20plan%20for%20our%20educational%20group." target="_blank" rel="noopener noreferrer">Talk to our team <ArrowUpRight size={15}/></a></article></div><p className="customer-resource-note"><LockKeyhole size={14}/> Contact us to discuss a plan that fits your campus. We’ll understand your needs and agree on scope and pricing directly.</p></div></section>
-  </div>
-}
-
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
-  useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion || !('IntersectionObserver' in window)) return
-    const targets = document.querySelectorAll(
-      '.section-heading, .feature-card, .pricing-card, .pricing-disclaimer, .neural-heading, .neural-visual, .pipeline-node, .interface-copy, .interface-art, .dark-band-inner > *, .faq-layout > *, .faq-intro, .faq-item, .final-cta-inner, .final-cta-actions > *, .strip-inner > *, .public-editorial-heading, .public-challenge-card, .public-workflow-heading > *, .public-workflow-step, .public-value-copy, .public-value-art, .public-value-list li, .how-steps article, .download-copy, .download-visual, .story-head, .story-step, .story-stage, .customer-resource-section .section-shell > .eyebrow, .customer-resource-section .section-shell > h2, .customer-resource-section .section-shell > .customer-resource-lead, .customer-flowchart article, .customer-neural-visual, .customer-pilot-grid article, .customer-download-card, .workspace-heading, .workspace-tabs, .workspace-stat, .workspace-learning-heading, .workspace-learning-card, .workspace-panel, .workspace-footnote, .site-footer .footer-top > *, .site-footer .footer-bottom > *'
-    )
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('cg-is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' })
-    targets.forEach((target, index) => {
-      target.classList.add('cg-reveal')
-      if (target instanceof HTMLElement) target.style.setProperty('--cg-reveal-delay', `${Math.min(index % 5, 4) * 85}ms`)
-      observer.observe(target)
-    })
-    return () => observer.disconnect()
-  }, [isAuthenticated])
-
-  const [scrollProgress, setScrollProgress] = useState(0)
-  useEffect(() => {
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight
-      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0)
-    }
-    updateProgress()
-    window.addEventListener('scroll', updateProgress, { passive: true })
-    window.addEventListener('resize', updateProgress)
-    return () => {
-      window.removeEventListener('scroll', updateProgress)
-      window.removeEventListener('resize', updateProgress)
-    }
-  }, [])
-
   const [modal, setModal] = useState<ModalName>(null)
   useEffect(() => {
     if (!modal) return
@@ -923,7 +694,6 @@ function App() {
     window.addEventListener('keydown', handleKeyDown)
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', handleKeyDown) }
   }, [modal])
-  const [menuOpen, setMenuOpen] = useState(false)
   const signOut = async () => { await supabase.auth.signOut(); setIsAuthenticated(false); setModal(null); window.scrollTo({ top: 0, behavior: 'auto' }) }
   useEffect(() => {
     let cancelled = false
@@ -942,17 +712,6 @@ function App() {
     return () => { cancelled = true }
   }, [])
   const openAccess = () => setModal('access')
-  const navigateToSection = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    event.preventDefault()
-    setMenuOpen(false)
-    const target = document.getElementById(id)
-    if (!target) return
-    const header = document.querySelector('.site-header')
-    const offset = (header instanceof HTMLElement ? header.offsetHeight : 78) + 14
-    const top = target.getBoundingClientRect().top + window.scrollY - offset
-    window.history.replaceState(null, '', `#${id}`)
-    window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }
   if (window.location.pathname.replace(/\/+$/, '') === '/privacy') return <PrivacyPolicy />
   if (window.location.pathname.replace(/\/+$/, '') === '/admin') return <AdminPanel />
   if (window.location.pathname.replace(/\/+$/, '') === '/reset-password') return <PasswordResetPage />
@@ -963,23 +722,7 @@ function App() {
       {modal === 'login' && <LoginModal close={() => setModal(null)} onApply={() => setModal('access')} onApproved={() => { setIsAuthenticated(true); setModal(null); window.scrollTo({ top: 0, behavior: 'auto' }) }} />}
     </div>}
   </>
-  return <main id="top" data-site-theme="dark">
-    <div className="reading-progress" aria-hidden="true"><span style={{ width: `${scrollProgress}%` }} /></div>
-    <header className="site-header">
-      <div className="header-inner"><Brand />
-        <nav className={menuOpen ? 'nav-links nav-open' : 'nav-links'} aria-label="Main navigation">
-          <a href="#customer-how-it-works" onClick={event => navigateToSection(event, 'customer-how-it-works')}>How it works</a><a href="#customer-ai-pipeline" onClick={event => navigateToSection(event, 'customer-ai-pipeline')}>AI pipeline</a><a href="#customer-downloads" onClick={event => navigateToSection(event, 'customer-downloads')}>Desktop app</a><a href="#customer-pricing" onClick={event => navigateToSection(event, 'customer-pricing')}>Plans &amp; pilots</a>
-          <button className="button button-lime nav-cta" onClick={() => { void signOut(); setMenuOpen(false) }}>Log out <ArrowUpRight size={15} /></button>
-        </nav>
-<button className="mobile-menu" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X /> : <Menu />}</button>
-      </div>
-    </header>
-
-    <CustomerWorkspace />
-    <CustomerResources />
-    {modal === 'access' && <AccessModal close={() => setModal(null)} onLogin={() => setModal('login')} />}
-    {modal === 'login' && <LoginModal close={() => setModal(null)} onApply={() => setModal('access')} onApproved={() => { setIsAuthenticated(true); setModal(null) }} />}
-  </main>
+  return <CustomerApp supabase={supabase} onSignOut={() => void signOut()} />
 }
 
 export default App

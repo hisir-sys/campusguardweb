@@ -10,35 +10,16 @@ import CheckStrip from './CheckStrip'
 import FloorPlan from './FloorPlan'
 import PrivacyFlow from './PrivacyFlow'
 import Story from './Story'
-import { tilt, useInView, usePageMotion, useReducedMotion } from './hooks'
+import { usePageMotion } from './hooks'
 
 const whatsapp = (message: string) => `https://wa.me/917003276998?text=${encodeURIComponent(message)}`
 const MAIL = 'mailto:campusguard43@gmail.com?subject=Retra%20enquiry'
 
 const LINKS = [
   { id: 'how', label: 'How it works' },
-  { id: 'app', label: 'The app' },
   { id: 'pricing', label: 'Pricing' },
   { id: 'faqs', label: 'Questions' },
 ]
-
-const SHOTS = [
-  {
-    id: 'floor-map', tab: 'Where it is', phone: [1000, 634],
-    alt: 'Retra floor map: a school ground floor with six cameras, the canteen camera pulsing red',
-    caption: 'The floor map. The camera that raised the alert pulses, so staff know where to go.',
-  },
-  {
-    id: 'alert', tab: 'The alert', phone: [874, 538],
-    alt: 'Retra alert on the school PC: Fight detected, Canteen, 91 percent, with a Review clip button',
-    caption: 'The alert on the school PC, with a sound. “Review clip” opens the saved video.',
-  },
-  {
-    id: 'incidents', tab: 'The record', phone: [1000, 559],
-    alt: 'Retra incident list with camera names, times, scores and confirm or false alarm buttons',
-    caption: 'Every incident stays on record. Staff mark it confirmed or a false alarm, add a note, and can export the list.',
-  },
-] as const
 
 const PLANS = [
   {
@@ -70,23 +51,10 @@ type Props = { onLogin: () => void; onApply: () => void }
 
 export default function Landing({ onLogin, onApply }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [shotId, setShotId] = useState<string>(SHOTS[0].id)
-  const shot = SHOTS.find(item => item.id === shotId) ?? SHOTS[0]
   const page = useRef<HTMLDivElement>(null)
   usePageMotion(page)
-  const reduced = useReducedMotion()
-  const [showRef, showing] = useInView<HTMLDivElement>(0.4)
-  const [touring, setTouring] = useState(true) // the screens change by themselves until the visitor takes over
   const [cameras, setCameras] = useState(16)
   const fits = PLANS.find(plan => cameras <= plan.max)
-
-  useEffect(() => {
-    if (!touring || !showing || reduced) return
-    const timer = window.setTimeout(() => {
-      setShotId(id => SHOTS[(SHOTS.findIndex(item => item.id === id) + 1) % SHOTS.length].id)
-    }, 4500)
-    return () => window.clearTimeout(timer)
-  }, [touring, showing, reduced, shotId])
 
   // A link like /#pricing has to jump after React has drawn the section it points to,
   // and again once the font has loaded, because that changes the height of the text above.
@@ -97,16 +65,6 @@ export default function Landing({ onLogin, onApply }: Props) {
     jump()
     document.fonts.ready.then(jump)
   }, [])
-
-  const tabKeys = (event: React.KeyboardEvent) => {
-    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
-    if (!step) return
-    event.preventDefault()
-    const next = SHOTS[(SHOTS.findIndex(item => item.id === shotId) + step + SHOTS.length) % SHOTS.length]
-    setShotId(next.id)
-    setTouring(false)
-    document.getElementById(`rt-tab-${next.id}`)?.focus()
-  }
 
   return (
     <div className="rt" id="top" ref={page}>
@@ -142,7 +100,7 @@ export default function Landing({ onLogin, onApply }: Props) {
               <p className="rt-lede">Retra watches the CCTV your school already has, from a Windows PC inside your building, and alerts your staff when it sees a fight.</p>
               <div className="rt-actions">
                 <a className="rt-btn rt-btn-primary" href="#contact">Ask for a pilot</a>
-                <a className="rt-btn rt-btn-quiet" href="#app">See the app</a>
+                <a className="rt-btn rt-btn-quiet" href="#how">See how it works</a>
               </div>
               <p className="rt-assure">Video stays on your school’s PC. No face recognition.</p>
             </div>
@@ -150,38 +108,14 @@ export default function Landing({ onLogin, onApply }: Props) {
           </div>
         </section>
 
-        <section className="rt-band rt-band-white" id="app">
-          <div className="rt-wrap">
-            <div className="rt-head" data-reveal>
-              <h2>The app your staff would use</h2>
-              <p>These are screens from Retra for Windows, filled with made-up sample data.</p>
-            </div>
-            <div className="rt-tabs" role="tablist" aria-label="Screens" onKeyDown={tabKeys}>
-              {SHOTS.map(item => (
-                <button key={item.id} id={`rt-tab-${item.id}`} type="button" role="tab" aria-selected={item.id === shotId}
-                  aria-controls="rt-shot" tabIndex={item.id === shotId ? 0 : -1} onClick={() => { setShotId(item.id); setTouring(false) }}>{item.tab}{item.id === shotId && touring && showing && !reduced && <i />}</button>
-              ))}
-            </div>
-            <div ref={showRef} className="rt-shot-stage" {...tilt}>
-            <figure className="rt-shot" id="rt-shot" role="tabpanel" aria-labelledby={`rt-tab-${shot.id}`}>
-              <picture key={shot.id}>
-                <source media="(max-width: 700px)" srcSet={`/app/${shot.id}-phone.webp`} width={shot.phone[0]} height={shot.phone[1]} />
-                <img src={`/app/${shot.id}.webp`} alt={shot.alt} width="1800" height="1125" loading="lazy" />
-              </picture>
-              <figcaption>{shot.caption}</figcaption>
-            </figure>
-            </div>
-          </div>
-        </section>
-
-        <section className="rt-band" id="how">
+        <section className="rt-band rt-band-white" id="how">
           <div className="rt-wrap">
             <div className="rt-head" data-reveal><h2>From camera to staff in four steps</h2></div>
             <div data-reveal><Story /></div>
           </div>
         </section>
 
-        <section className="rt-band rt-band-white" id="rules">
+        <section className="rt-band" id="rules">
           <div className="rt-wrap">
             <div className="rt-head" data-reveal>
               <h2>How sure does it have to be?</h2>
@@ -191,7 +125,7 @@ export default function Landing({ onLogin, onApply }: Props) {
           </div>
         </section>
 
-        <section className="rt-band" id="privacy-facts">
+        <section className="rt-band rt-band-white" id="privacy-facts">
           <div className="rt-wrap">
             <div className="rt-head" data-reveal>
               <h2>Your video stays in your building</h2>

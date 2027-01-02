@@ -1,0 +1,68 @@
+/* A new coat for the owner console and password reset. Layout and behaviour are unchanged.
+   #root plus the element name keeps these above the older global styles. */
+#root main.admin-page {
+  --night: #0f1118; --line: #e3e6ee; --muted: #5b6275; --head: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; --display: var(--head);
+  --admin-border: #e8ebf2; --lime: #0f1118; min-height: 100vh; padding: 0 16px 72px; background: #f3f5f8; color: #12141b; font-family: var(--mono);
+
+  & h1, & h2, & h3 { font-family: var(--head); letter-spacing: -.025em; color: #12141b; }
+  & .admin-header { height: 76px; max-width: 1120px; border-bottom: 1px solid var(--line); }
+  & .brand-image { height: 30px; width: auto; }
+  & .admin-label, & .admin-back { font: 700 .85rem var(--mono); letter-spacing: 0; color: var(--muted); }
+  & .eyebrow, & .admin-panel-eyebrow { font: 700 .85rem var(--mono); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  & .eyebrow::before, & .eyebrow-line { display: none; }
+  & .admin-content { margin-top: 32px; }
+  & p, & .admin-title-row p, & .admin-list-heading p { font-size: .95rem; line-height: 1.6; color: var(--muted); }
+
+  & .button { min-height: 44px; border-radius: 11px; border: 1.5px solid #c9cedb; background: #fff; color: #12141b; font: 700 .9rem var(--mono); box-shadow: none; }
+  & .button-lime { background: var(--night); border-color: var(--night); color: #fff; }
+  & .button:disabled { opacity: .4; }
+  & input, & select { min-height: 44px; border-radius: 11px; border: 1.5px solid #c9cedb; background-color: #fff; color: #12141b; font: 400 .95rem var(--mono); }
+
+  & .admin-login { border-radius: 22px; border-color: var(--line); box-shadow: 0 30px 60px -44px rgb(18 20 27 / .45); }
+  & .admin-login h1 { font-size: 2.3rem; }
+  & .admin-login .form-submit { border-radius: 11px; }
+
+  & .admin-commandline { border: 0; border-radius: 20px 20px 0 0; background: var(--night); color: #eef1f8; padding: 14px 20px; font: 700 .85rem var(--mono); }
+  & .admin-commandline * { font-family: var(--mono); letter-spacing: 0; font-size: .85rem; }
+  & .admin-stats { gap: 12px; }
+  & .admin-commandline + .admin-stats { margin-top: 0; gap: 0; padding: 0 8px 8px; border-radius: 0 0 20px 20px; background: var(--night); }
+  & .admin-commandline + .admin-stats article { margin: 0 4px; border: 1px solid #2a3042; background: #171a25; color: #fff; }
+  & .admin-commandline + .admin-stats article * { color: #fff; }
+  & .admin-commandline + .admin-stats article small, & .admin-commandline + .admin-stats .admin-kpi-top span { color: #a7aec2; }
+  & .admin-stats article, & .admin-kpi { border-radius: 14px; border: 1px solid var(--line); background: #fff; min-height: 0; padding: 18px 20px !important; box-shadow: none; }
+  & .admin-kpi::before, & .admin-kpi::after, & .admin-kpi-spark, & .admin-kpi-icon { display: none; }
+  & .admin-kpi-top span, & .admin-stats article > span { font: 700 .85rem var(--mono); letter-spacing: 0; }
+  & .admin-kpi strong { font: 700 2.4rem/1.1 var(--head); margin-top: 6px; }
+  & .admin-kpi small { font-size: .85rem; }
+
+  & .admin-analytics-card, & .admin-application { border-radius: 18px; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 40px -34px rgb(18 20 27 / .35); }
+  & .admin-analytics-card h2 { font-size: 1.2rem; }
+  & .admin-panel-tag, & .admin-chart-footnote, & .admin-activity-note, & .admin-activity-row, & .admin-chart-legend { font: 400 .85rem var(--mono); letter-spacing: 0; }
+  & .admin-panel-tag { border-radius: 20px; padding: 4px 11px; }
+  & .admin-donut { background: conic-gradient(#e29a17 0 var(--pending-share), #0f1118 var(--pending-share) calc(var(--pending-share) + var(--approved-share)), #d9372b calc(var(--pending-share) + var(--approved-share)) 100%); }
+  & .admin-donut strong { font-family: var(--head); }
+  & .admin-donut span { font: 700 .75rem var(--mono); }
+  & .legend-pending { background: #e29a17; } & .legend-approved { background: #0f1118; } & .legend-rejected { background: #d9372b; }
+  & .admin-activity-row i { background: var(--night); }
+
+  & .admin-section { margin-top: 24px; }
+  & .admin-application h3 { font-size: 1.15rem; }
+  & .admin-application-main a, & .admin-purpose, & .admin-application dd { font-size: .93rem; }
+  & .admin-application dt { font: 400 .8rem var(--mono); letter-spacing: 0; text-transform: none; }
+  & .admin-actions { flex-wrap: wrap; align-items: center; }
+  & .admin-notification-decisions { font-size: .85rem; color: var(--muted); }
+  & .admin-status { border-radius: 20px; padding: 5px 12px; font: 700 .78rem var(--mono); letter-spacing: 0; text-transform: capitalize; }
+  & .admin-status.status-approved { background: #dff3ed; color: #14634f; }
+  & .admin-status.status-pending { background: #fdf0d3; color: #7c5100; }
+  & .admin-status.status-rejected { background: #fdeceb; color: #a82218; }
+  & .admin-approval-row { border-radius: 12px; }
+  & .admin-notice { background: #dff3ed; color: #14634f; border-radius: 12px; }
+  & .admin-error { border-radius: 12px; }
+  & .admin-empty { border-radius: 16px; }
+
+  @media (max-width: 640px) {
+    & .admin-commandline { align-items: flex-start; }
+    & .admin-commandline + .admin-stats { grid-template-columns: 1fr 1fr; row-gap: 8px; }
+  }
+}
