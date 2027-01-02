@@ -91,7 +91,8 @@ export async function sendPush(tokens: string[], message: { title: string; body:
       if (response.ok) { if (stats) stats.sent++; return }
       if (stats) stats.failed++
       const text = await response.text().catch(() => '')
-      if (response.status === 404 || /UNREGISTERED|NOT_FOUND|INVALID_ARGUMENT/.test(text)) dead.push(token)
+      // INVALID_ARGUMENT alone can mean a bad message, which must not delete every phone.
+      if (response.status === 404 || /UNREGISTERED|NOT_FOUND|registration token/i.test(text)) dead.push(token)
       else console.error('Push send failed:', response.status, text.slice(0, 200))
     }))
     return dead
