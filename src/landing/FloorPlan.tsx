@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Retra. All rights reserved. Proprietary and confidential; see LICENSE.
 import { useEffect, useState } from 'react'
+import { tilt, useInView, useReducedMotion } from './hooks'
 import { grade } from './rules'
 
 /** A made-up school floor. `angle` is where each camera looks, in degrees (0 = right, 90 = down). */
@@ -26,23 +27,53 @@ function cone(x: number, y: number, angle: number) {
   return `M${x} ${y} L${ax.toFixed(1)} ${ay.toFixed(1)} A${REACH} ${REACH} 0 0 1 ${bx.toFixed(1)} ${by.toFixed(1)} Z`
 }
 
+/** Students walking about. Each follows a loop; `begin` spreads them out. */
+const WALKERS = [
+  { path: 'M60 178 H590 V208 H60 Z', dur: 19, begin: 0 },
+  { path: 'M590 214 H60 V170 H590 Z', dur: 23, begin: -9 },
+  { path: 'M120 193 H420 V214 H120 Z', dur: 15, begin: -4 },
+  { path: 'M390 300 C440 270 540 290 560 340 S430 420 390 360 Z', dur: 12, begin: -2 },
+  { path: 'M560 390 C500 350 420 380 430 310 S590 270 560 390 Z', dur: 16, begin: -7 },
+  { path: 'M50 290 H200 V345 H50 Z', dur: 14, begin: -5 },
+  { path: 'M515 450 V260 H480 V230 H515 Z', dur: 17, begin: -11 },
+]
+
+// watching -> checking -> alert, then on to the next camera while the demo is playing
+const WAIT = [900, 1700, 3400]
+
 export default function FloorPlan() {
-  const [selected, setSelected] = useState<string>('canteen')
-  // The drawing is calm for a moment after loading, then the canteen raises its alert once.
-  const [alerting, setAlerting] = useState(false)
-  const [tapped, setTapped] = useState(false) // screen readers hear changes the visitor makes, not the intro
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setAlerting(true); return }
-    const timer = window.setTimeout(() => setAlerting(true), 1100)
-    return () => window.clearTimeout(timer)
-  }, [])
-  const camera = CAMERAS.find(item => item.id === selected) ?? CAMERAS[0]
+  const reduced = useReducedMotion()
+  const [ref, inView] = useInView<HTMLElement>(0.2)
+  const [index, setIndex] = useState(0)
+  const [phase, setPhase] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const camera = CAMERAS[index]
+  const checking = !reduced && phase === 1
+  const alerting = reduced || phase === 2
   const [fx, fy] = point(camera.x, camera.y, camera.angle, 66)
   const { phoneTitle } = grade(camera.score)
 
+  useEffect(() => {
+    if (reduced || !inView || (phase === 2 && !auto)) return
+    const timer = window.setTimeout(() => {
+      if (phase === 2) { setIndex(i => (i + 1) % CAMERAS.length); setPhase(0) } else setPhase(phase + 1)
+    }, WAIT[phase])
+    return () => window.clearTimeout(timer)
+  }, [phase, auto, inView, reduced, index])
+
+  const choose = (i: number) => { setIndex(i); setPhase(1); setAuto(false) }
+
+  // SVG motion keeps running off screen unless told to stop
+  useEffect(() => {
+    const svg = ref.current?.querySelector('svg')
+    if (!svg) return
+    if (inView) svg.unpauseAnimations(); else svg.pauseAnimations()
+  }, [inView, ref])
+
   return (
-    <figure className="rt-plan">
-      <div className="rt-plan-stage"><div className="rt-plan-canvas">
+    <figure className="rt-plan" ref={ref}>
+      <div className="rt-console">
+      <div className="rt-plan-stage" {...tilt}><div className="rt-plan-canvas">
         <svg viewBox="0 0 640 476" aria-hidden="true">
           <rect className="rt-floor" x="16" y="16" width="608" height="424" />
           <rect className="rt-hall" x="16" y="150" width="608" height="86" />
@@ -61,9 +92,10 @@ export default function FloorPlan() {
             <circle className="rt-court" cx="480" cy="336" r="22" />
           </g>
 
-          {CAMERAS.map(item => (
-            <path key={item.id} d={cone(item.x, item.y, item.angle)}
-              className={'rt-cone' + (alerting && item.id === selected ? ' is-alert' : '')} />
+          {CAMERAS.map((item, i) => (
+            <g key={item.id} className="rt-sweep" style={{ transformOrigin: `${item.x}px ${item.y}px`, animationDelay: `${-i * 1.3}s` }}>
+              <path d={cone(item.x, item.y, item.angle)} className={'rt-cone' + (i === index && alerting ? ' is-alert' : i === index && checking ? ' is-checking' : '')} />
+            </g>
           ))}
 
           <path className="rt-walls" d="M16 16H624V440H560M470 440H16V16M166 16V150M316 16V150M466 16V150M16 150H74M122 150H216M264 150H366M414 150H516M564 150H624M16 236H96M144 236H256M304 236H446M494 236H624M226 236V440M336 236V440" />
@@ -76,18 +108,28 @@ export default function FloorPlan() {
             <text x="515" y="466" textAnchor="middle">Main gate</text>
           </g>
 
-          {alerting && (
-            <g key={selected} className="rt-scuffle" transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)})`}>
+          {!reduced && WALKERS.map((walker, i) => (
+            <circle key={i} className="rt-walker" r="5.5">
+              <animateMotion dur={`${walker.dur}s`} begin={`${walker.begin}s`} repeatCount="indefinite" path={walker.path} />
+            </circle>
+          ))}
+
+          {(checking || alerting) && (
+            <g key={camera.id} transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)})`}>
               <circle className="rt-person-a" cx="-7" cy="0" r="7" />
               <circle className="rt-person-b" cx="7" cy="1" r="7" />
+              <rect className={'rt-lock' + (alerting ? ' is-alert' : '')} x="-21" y="-16" width="42" height="33" rx="5" pathLength="100" />
             </g>
           )}
 
-          {CAMERAS.map(item => {
-            const hot = alerting && item.id === selected
+          {alerting && <path key={`signal-${camera.id}`} className="rt-signal" d={`M${camera.x} ${camera.y} Q ${(camera.x + 320) / 2} ${Math.max(camera.y, 300) + 70} 320 490`} />}
+
+          {CAMERAS.map((item, i) => {
+            const hot = i === index && alerting
             return (
               <g key={item.id} className={'rt-cam' + (hot ? ' is-alert' : '')}>
                 {hot && <circle className="rt-pulse" cx={item.x} cy={item.y} r="17" />}
+                {i === index && checking && <circle className="rt-seek" cx={item.x} cy={item.y} r="17" />}
                 <circle className="rt-cam-dot" cx={item.x} cy={item.y} r="9" />
                 <circle className="rt-cam-lens" cx={item.x} cy={item.y} r="3" />
               </g>
@@ -95,18 +137,41 @@ export default function FloorPlan() {
           })}
         </svg>
 
-        {CAMERAS.map(item => (
+        {CAMERAS.map((item, i) => (
           <button key={item.id} type="button" className="rt-cam-button"
             style={{ left: `${(item.x / 640) * 100}%`, top: `${(item.y / 476) * 100}%` }}
-            aria-label={`Show an alert from the ${item.name} camera`} aria-pressed={item.id === selected}
-            onClick={() => { setSelected(item.id); setAlerting(true); setTapped(true) }} />
+            aria-label={`Show an alert from the ${item.name} camera`} aria-pressed={i === index}
+            onClick={() => choose(i)} />
         ))}
       </div>
 
-      <div className="rt-notification-slot" aria-live={tapped ? 'polite' : 'off'}>
-        {!alerting && <p className="rt-quiet-note">All quiet on six cameras.</p>}
+      </div>
+
+      <div className="rt-rail">
+        <ul aria-label="Cameras in this drawing">
+          {CAMERAS.map((item, i) => {
+            const state = i === index && alerting ? 'alert' : i === index && checking ? 'check' : 'ok'
+            return (
+              <li key={item.id}>
+                <button type="button" className={'is-' + state} aria-pressed={i === index} onClick={() => choose(i)}>
+                  <i aria-hidden="true" />
+                  <b>{item.name}</b>
+                  <span>{state === 'alert' ? `${item.score}%` : state === 'check' ? 'Checking' : 'Watching'}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      <div className="rt-notification-slot" aria-live={auto ? 'off' : 'polite'}>
+        {!alerting && !checking && <p className="rt-quiet-note">Watching six cameras. All quiet.</p>}
+        {checking && (
+          <div key={camera.id} className="rt-meter">
+            <span>Checking the {camera.name} camera</span>
+            <i><i style={{ ['--to' as string]: camera.score / 100 }} /></i>
+          </div>
+        )}
         {alerting && (
-          <div key={selected} className="rt-notification">
+          <div key={camera.id} className="rt-notification">
             <img src="/favicon.svg" alt="" width="38" height="38" />
             <div>
               <span>Retra, now</span>
@@ -115,9 +180,15 @@ export default function FloorPlan() {
             </div>
           </div>
         )}
-      </div></div>
+      </div>
 
-      <figcaption>A drawing with made-up data. Tap any camera to see the alert it would send.</figcaption>
+      </div>
+      </div>
+
+      <figcaption>
+        <span>A drawing with made-up data. Tap any camera to test it.</span>
+        {!reduced && <button type="button" className="rt-play" onClick={() => { if (!auto) setPhase(0); setAuto(!auto) }}>{auto ? 'Pause demo' : 'Play demo'}</button>}
+      </figcaption>
     </figure>
   )
 }
